@@ -992,6 +992,15 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
 .hero-actions .btn.primary { box-sizing:border-box; min-width:160px; min-height:48px; transition:transform .25s ease, filter .25s ease, box-shadow .25s ease; }
 .hero-actions .btn.primary:hover,.hero-actions .btn.primary:focus-visible { filter:brightness(1.3); box-shadow:0 0 24px #23d8ff99,0 0 8px #23d8ff; transform:translateY(-2px); }
 </style>
+  <style>
+    .visitor-next-step { margin-top: 16px; }
+    .visitor-next-step h3 { margin: 0 0 5px; font-size: 1.05rem; }
+    .visitor-next-step p { max-width: 72ch; margin: 0 0 9px; color: var(--muted); }
+    .visitor-next-step a:not(.btn), .visitor-contact-links a { color: var(--cyan); text-decoration: underline; text-underline-offset: .2em; }
+    .visitor-next-step a:focus-visible, .visitor-contact-links a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    .visitor-contact-links { padding-left: 20px; }
+    .visitor-contact-links li + li { margin-top: 12px; }
+  </style>
 </head>
 
 <body>
@@ -1010,7 +1019,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
       ENTER A-10 C.O. RESEARCH LABS
     </button>
 
-    <button class="skip-intro" id="skipIntro" type="button">Skip introduction</button>
+    <button class="skip-intro" id="skipIntro" type="button">Go to site</button>
     <video
       id="introVideo"
       class="intro-video"
@@ -1099,26 +1108,20 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
           </h1>
 
           <p class="hero-copy">
-            <strong>A-10 C.O. Research Labs™</strong> is the
-            science and technology division of
-            <strong>A-10 C.O. Enterprises LLC</strong>,
-            focused on intelligent architectures, contextual systems,
-            human–technology symbiosis, interoperability, digital
-            continuity, and the research foundations behind
-            <strong>AtencIA™</strong>.
+            <strong>A-10 C.O. Research Labs™</strong>, the science and technology division of A-10 C.O. Enterprises LLC, studies how AI can carry useful context across interactions while respecting user control. <strong>AtencIA™</strong> is our desktop prototype for exploring that idea.
           </p>
 
           <div class="hero-actions">
             <a class="btn primary" href="#atencia">
-              Explore AtencIA
+              See the AtencIA prototype
             </a>
 
-            <a class="btn primary" href="#focus">
-              Research Areas
+            <a class="btn primary" href="#publications">
+              Read the research
             </a>
 
-            <a class="btn primary" href="#contact">
-              Collaborate
+            <a class="btn primary" href="#novaverse">
+              Explore NovaVerse Saga
             </a>
           </div>
         </div>
@@ -1464,7 +1467,11 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
             &nbsp;→&nbsp;
             Action
           </div>
-          <button class="btn primary" type="button" id="atenciaExplore" aria-label="Explore AtencIA private development">Click to Explore ↗</button>
+          <div class="visitor-next-step">
+            <h3>A use case we are designing for</h3>
+            <p>You return to a project after a week. You can find the earlier conversation, review the decisions you made and resume the work from the live interface. Carrying that context across devices and providers remains a research goal.</p>
+            <a class="btn primary" id="atenciaExplore" href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=AtencIA%20private%20prototype%20demo">Request a private demo by email</a>
+          </div>
 
         </div>
 
@@ -1479,15 +1486,15 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
       <div class="wrap">
 
         <div class="section-kicker">
-          Sandbox Narrative Research Ecosystem
+          Science-fiction book series
         </div>
 
         <h2>
-          NovaVerse™
+          NovaVerse Saga™
         </h2>
 
         <p class="intro">
-          NovaVerse™ is a sandbox science-fiction universe within the creative ecosystem of A-10 C.O. Enterprises LLC, where narrative worldbuilding provides a speculative environment for exploring future relationships between humans, intelligent systems, and emerging technologies.
+          What happens when intelligence becomes part of someone’s life? NovaVerse Saga™ explores that question through science fiction. Begin with Book I, <em>The N.O.V.A. Project</em>, available in English and Spanish.
         </p>
 
         <div class="novaverse-banner" style="position:relative;width:90%;margin-left:auto;margin-right:auto">
@@ -1509,8 +1516,12 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
 
         </div>
 
+        <div class="visitor-next-step">
+          <h3>Editorial and licensing inquiries</h3>
+          <p>For publishing, translation, adaptation or licensing inquiries, tell us about your organization, format and territory of interest.</p>
+          <a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=NovaVerse%20Saga%20editorial%20or%20rights%20inquiry">Contact the Research Office by email</a>
+        </div>
       </div>
-
     </section>
 
     <section id="publications" aria-labelledby="pub-title">
@@ -1599,6 +1610,11 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
             <a href="publications/homonexus.pdf" download aria-label="Download PDF — HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution">Download PDF</a>
           </div>
         </article>
+        </div>
+        <div class="visitor-next-step">
+          <h3>Propose a joint study</h3>
+          <p>One question for academic partners is how conventional retrieval and Neuro-Logical Memory Processing compare when people resume a long-running task. We welcome proposals for study design, evaluation criteria or complementary research.</p>
+          <a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=Research%20collaboration%20on%20contextual%20continuity">Discuss research collaboration by email</a>
         </div>
         <aside class="academic-access" aria-labelledby="academic-access-title">
           <h3 id="academic-access-title">Academic Access &amp; Intellectual Property Notice</h3>
@@ -1713,66 +1729,14 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
 
           <div class="contact-card">
 
-            <strong>
-              Academic, Industry & Media Inquiries
-            </strong>
-
-            <p style="color:var(--muted); margin:10px 0 22px;">
-              Tell us how you would like to collaborate with
-              A-10 C.O. Research Labs™.
-            </p>
-
-            <form
-              action="mailto:a10c.o.researchlabs.contact@gmail.com"
-              method="post"
-              enctype="text/plain"
-            >
-
-              <label for="name">
-                Name
-              </label>
-
-              <input
-                id="name"
-                name="Name"
-                type="text"
-                placeholder="Your name"
-                required
-              >
-
-              <label for="email">
-                E-mail
-              </label>
-
-              <input
-                id="email"
-                name="Email"
-                type="email"
-                placeholder="you@example.com"
-                required
-              >
-
-              <label for="message">
-                Message
-              </label>
-
-              <textarea
-                id="message"
-                name="Message"
-                rows="6"
-                placeholder="Tell us how you would like to collaborate..."
-                required
-              ></textarea>
-
-              <button
-                type="submit"
-                class="btn primary"
-                style="cursor:pointer;"
-              >
-                Send Message
-              </button>
-
-            </form>
+            <strong>Contact the Research Office</strong>
+            <p style="color:var(--muted); margin:10px 0 16px">Choose a topic to open a message in your email app.</p>
+            <ul class="visitor-contact-links">
+              <li><a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=AtencIA%20private%20prototype%20demo">AtencIA™ prototype and investor inquiries</a></li>
+              <li><a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=NovaVerse%20Saga%20editorial%20or%20rights%20inquiry">NovaVerse Saga™ publishing and licensing</a></li>
+              <li><a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=Research%20collaboration%20on%20contextual%20continuity">Academic research and collaboration</a></li>
+              <li><a href="mailto:a10c.o.researchlabs.contact@gmail.com">Media and general inquiries</a></li>
+            </ul>
 
           </div>
 
