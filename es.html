@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<!-- A-10 C.O. Research Labs™ — Version 4.0 — Responsive Edition -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>A-10 C.O. Research Labs™ | División de Ciencia y Tecnología</title>
+
+  <meta
+    name="description"
+    content="A-10 C.O. Research Labs™ es la división de ciencia y tecnología de A-10 C.O. Enterprises LLC. Investigación sobre arquitectura inteligente, interoperabilidad y continuidad digital."
+  >
+
+  <link rel="canonical" href="https://a10coresearchlabs.com/es.html">
+<meta name="theme-color" content="#020711">
+<meta name="author" content="Dr. William J. Atencio González">
+
+  <style>
+    :root {
+      --bg: #020711;
+      --bg-soft: #06101c;
+      --panel: rgba(8, 20, 36, 0.82);
+      --panel-strong: rgba(10, 27, 48, 0.95);
+      --cyan: #49e8ff;
+      --blue: #178dff;
+      --white: #f5fbff;
+      --muted: #9eb3c7;
+      --line: rgba(73, 232, 255, 0.16);
+      --line-strong: rgba(73, 232, 255, 0.40);
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(23, 141, 255, 0.16), transparent 35%),
+        radial-gradient(circle at 10% 40%, rgba(73, 232, 255, 0.05), transparent 30%),
+        var(--bg);
+      color: var(--white);
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+      line-height: 1.6;
+      overflow: hidden;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    .wrap {
+      width: min(92%, var(--max));
+      margin: auto;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(2, 7, 17, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand strong {
+      font-size: 15px;
+      letter-spacing: 0.10em;
+      color: var(--white);
+    }
+
+    .brand span {
+      color: var(--cyan);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 24px;
+    }
+
+    nav a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #c5d4e1;
+      transition: 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero {
+      min-height: calc(100vh - 78px);
+      display: flex;
+      align-items: center;
+      padding: 90px 0 80px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: rgba(0, 133, 255, 0.08);
+      filter: blur(100px);
+      right: -200px;
+      top: 10%;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .eyebrow,
+    .section-kicker {
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      margin: 18px 0 25px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, #ffffff, #57efff, #198fff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      font-size: 18px;
+      color: #b5c7d7;
+    }
+
+    .hero-copy strong {
+      color: white;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      transition: 0.25s ease;
+      background: transparent;
+      color: white;
+    }
+
+    .btn.primary {
+      background: linear-gradient(90deg, #23d8ff, #1386ff);
+      color: #00101d;
+      box-shadow: 0 0 28px rgba(73, 232, 255, 0.22);
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       HERO LOGO
+    ========================================================= */
+
+    .hero-panel {
+      background:
+        linear-gradient(145deg, rgba(13, 34, 60, 0.9), rgba(3, 11, 22, 0.92));
+      border: 1px solid var(--line-strong);
+      border-radius: 28px;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.35),
+        inset 0 0 45px rgba(73,232,255,.035);
+      position: relative;
+      z-index: 6;
+    }
+
+    .logo-panel {
+      padding: 22px;
+      overflow: hidden;
+      position: relative;
+      background: #01040a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 520px;
+    }
+
+    .hero-logo-image {
+      width: 100%;
+      max-height: 500px;
+      display: block;
+      object-fit: contain;
+      border-radius: 22px;
+      background: #01040a;
+    }
+
+    /* =========================================================
+       GENERAL
+    ========================================================= */
+
+    section {
+      padding: 100px 0;
+      border-top: 1px solid rgba(73, 232, 255, 0.07);
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin: 14px 0 22px;
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 820px;
+      font-size: 17px;
+    }
+
+    /* =========================================================
+       ABOUT
+    ========================================================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr .72fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .about-copy strong {
+      color: white;
+    }
+
+    .about-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 24px;
+      padding: 30px;
+    }
+
+    .about-card h3 {
+      color: var(--cyan);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 15px;
+    }
+
+    .about-card ul {
+      list-style: none;
+    }
+
+    .about-card li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: #c0d0dc;
+    }
+
+    .about-card li:last-child {
+      border-bottom: 0;
+    }
+
+    /* =========================================================
+       PILLARS
+    ========================================================= */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 42px;
+    }
+
+    .card {
+      min-height: 250px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background:
+        linear-gradient(145deg, rgba(11, 29, 50, .88), rgba(4, 12, 23, .88));
+      transition: .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--line-strong);
+    }
+
+    .card-number {
+      color: var(--cyan);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 15px 0 12px;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       FOCUS
+    ========================================================= */
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 42px;
+    }
+
+    .focus-card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel);
+    }
+
+    .focus-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .focus-card p {
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       ATENCIA
+    ========================================================= */
+
+    .atencia {
+      overflow: hidden;
+    }
+
+    .atencia-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .atencia-logo-wrap {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #01040a;
+      padding: 35px;
+      box-shadow: 0 0 70px rgba(0, 118, 255, .12);
+    }
+
+    .atencia-logo-wrap img {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+      border-radius: 18px;
+    }
+
+    .atencia-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .architecture {
+      margin-top: 28px;
+      padding: 20px;
+      border: 1px solid var(--line-strong);
+      border-radius: 15px;
+      background: rgba(0, 126, 255, .06);
+      color: #d8f7ff;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* =========================================================
+       NOVAVERSE
+    ========================================================= */
+
+    .novaverse-banner {
+      margin-top: 42px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #01040a;
+      box-shadow: 0 25px 80px rgba(0,0,0,.35);
+    }
+
+    .novaverse-banner button {
+      width: 100%;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: block;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .novaverse-banner img {
+      width: 100%;
+      height: auto;
+      transition: transform .35s ease, filter .35s ease;
+    }
+
+    .novaverse-banner button:hover img {
+      transform: scale(1.012);
+      filter: brightness(1.05);
+    }
+
+    .novaverse-copy {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .novaverse-copy p {
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       FOUNDER
+    ========================================================= */
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: .52fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 42px;
+    }
+
+    .founder-photo {
+      border: 1px solid var(--line-strong);
+      border-radius: 26px;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(73,232,255,.12), transparent);
+    }
+
+    .founder-photo img {
+      width: 100%;
+      border-radius: 20px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .founder-copy h3 {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .founder-title {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .founder-copy p {
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .orcid {
+      margin-top: 25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: #dffbff;
+      font-size: 13px;
+    }
+
+    .orcid-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #a6ce39;
+      box-shadow: 0 0 14px rgba(166,206,57,.55);
+    }
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 20px;
+      margin-top: 42px;
+    }
+
+    .contact-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 22px;
+      padding: 30px;
+    }
+
+    .contact-card > strong {
+      font-size: 19px;
+    }
+
+    .contact-card label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .contact-card input,
+    .contact-card textarea {
+      width: 100%;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: #06101c;
+      color: white;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .contact-card input:focus,
+    .contact-card textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .contact-card textarea {
+      resize: vertical;
+    }
+
+    .official-info {
+      margin-top: 18px;
+      line-height: 1.8;
+    }
+
+    .info-block {
+      margin-top: 20px;
+    }
+
+    .info-block:first-child {
+      margin-top: 0;
+    }
+
+    .info-block strong {
+      color: white;
+    }
+
+    .info-block span,
+    .info-block p {
+      color: var(--muted);
+    }
+
+    .info-block a {
+      color: var(--cyan);
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer {
+      padding: 45px 0;
+      border-top: 1px solid var(--line);
+      color: #7990a4;
+      font-size: 12px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-grid strong {
+      color: #d9e8f2;
+    }
+
+    /* =========================================================
+       AMBIENT AUDIO CONTROL
+    ========================================================= */
+
+    .sound-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .sound-btn {
+      min-height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(2, 7, 17, 0.90);
+      backdrop-filter: blur(14px);
+      color: #dffbff;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,.24);
+    }
+
+    .sound-btn:hover,
+    .sound-btn:focus-visible {
+      border-color: var(--cyan);
+      color: white;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .sound-btn.is-on {
+      background: linear-gradient(90deg, rgba(35,216,255,.95), rgba(19,134,255,.95));
+      color: #00101d;
+      border-color: transparent;
+    }
+
+    .sound-btn.has-error {
+      border-color: rgba(255, 115, 115, .65);
+      color: #ffd0d0;
+    }
+
+    /* =========================================================
+       LIGHTBOX
+    ========================================================= */
+
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      background: rgba(0, 5, 12, .94);
+      backdrop-filter: blur(14px);
+    }
+
+    .image-lightbox.is-open {
+      display: flex;
+    }
+
+    .image-lightbox-inner {
+      position: relative;
+      width: min(96vw, 1500px);
+      max-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 30px 100px rgba(0,0,0,.65);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: #06101c;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 950px) {
+      .hero-grid,
+      .about-grid,
+      .atencia-grid,
+      .founder-grid,
+      .contact-box,
+      .novaverse-copy {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .logo-panel {
+        min-height: 0;
+      }
+
+      .hero-logo-image {
+        max-height: 440px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        padding: 18px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: flex-start;
+        gap: 13px 18px;
+      }
+
+      .cards,
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+
+      .hero-panel,
+      .hero-logo-image {
+        border-radius: 20px;
+      }
+
+      .sound-dock {
+        right: 10px;
+        bottom: 10px;
+      }
+
+      .sound-btn {
+        min-height: 40px;
+        padding: 0 12px;
+      }
+    }
+
+    /* =========================================================
+       PROVEN INTRO SHELL — FROM FUNCTIONAL LANDING PAGE
+    ========================================================= */
+
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .intro-video {
+      width: 62vw;
+      height: 62vh;
+      max-width: 1100px;
+      max-height: 620px;
+      object-fit: contain;
+      background: #000;
+      display: none;
+    }
+
+    .enter-button {
+      padding: 14px 34px;
+      border: 1px solid #5fdcff;
+      border-radius: 999px;
+      background: rgba(0,20,45,.75);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow:
+        0 0 12px rgba(95,220,255,.8),
+        inset 0 0 10px rgba(95,220,255,.35);
+      transition: .25s ease;
+    }
+
+    .enter-button:hover {
+      color: #5fdcff;
+      box-shadow:
+        0 0 20px rgba(95,220,255,1),
+        0 0 40px rgba(95,220,255,.7);
+    }
+
+    @media (max-width: 700px) {
+      .intro-video {
+        width: 88vw;
+        height: 68vh;
+      }
+
+      .enter-button {
+        padding: 13px 24px;
+        font-size: 11px;
+      }
+    }
+
+
+.research-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.research-library-item{border:1px solid var(--line);background:var(--panel);padding:26px;border-radius:16px}.research-library-item h3{font-size:20px;line-height:1.35;margin:12px 0}.research-library-item p{color:var(--muted);line-height:1.7}.research-library-item span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);font-weight:700}@media(max-width:700px){.research-library-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* V4.0 — mobile stability and editorial refresh */
+html {max-width:100%;overflow-x:hidden;scroll-padding-top:100px}
+body {width:100%;max-width:100%;overflow-wrap:anywhere}
+@supports(overflow:clip){html{overflow-x:clip}}
+main,section,header,footer{min-width:0;max-width:100%}
+.wrap{width:min(calc(100% - 48px),1280px);min-width:0}
+.hero{overflow:hidden;isolation:isolate}
+.hero::after{right:0;width:min(520px,100%);z-index:-1}
+.hero-grid,.about-grid,.atencia-grid,.founder-grid,.contact-box,.novaverse-copy{gap:clamp(24px,5vw,64px)}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.hero-grid>*,.about-grid>*,.atencia-grid>*,.founder-grid>*,.contact-box>*,.novaverse-copy>*,.cards>*,.focus-grid>*,.research-library-grid>*{min-width:0}
+h1{font-size:clamp(36px,5.5vw,82px);line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(30px,4.5vw,56px);text-wrap:balance}
+section{padding:clamp(64px,8vw,112px) 0}
+.hero-copy,.intro{line-height:1.75}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.focus-card,.about-card,.contact-card,.research-library-item{border-radius:24px;padding:clamp(20px,3vw,32px);background:linear-gradient(145deg,rgba(13,30,49,.94),rgba(5,13,24,.96))}
+.hero-panel{overflow:hidden;min-width:0}
+.logo-panel{min-height:0;padding:0;align-self:center}
+.hero-logo-image{display:block;width:100%;height:auto;max-width:100%;max-height:none;aspect-ratio:auto;object-fit:contain;flex:none;border-radius:inherit}
+.btn{max-width:100%;white-space:normal;text-align:center}
+.orcid{max-width:100%;flex-wrap:wrap}
+input,textarea{font-size:16px;min-width:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.sound-dock{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+.sound-btn{min-height:44px}
+.intro-screen{width:100%;height:100%;height:100dvh;padding:24px}
+.intro-video{width:min(100%,1100px);height:auto;max-height:80dvh}
+.enter-button{max-width:100%}
+.skip-intro{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));background:#06101c;color:#fff;border:1px solid #49657b;border-radius:999px;padding:12px 20px;cursor:pointer}
+.menu-toggle{display:none}
+nav a{padding:10px 0}
+#bioDialog>div{gap:8px;flex-wrap:wrap}
+@media(max-width:950px){
+.hero-grid,.about-grid,.atencia-grid,.founder-grid,.contact-box,.novaverse-copy{grid-template-columns:minmax(0,1fr)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav{flex-wrap:wrap;gap:12px}
+}
+@media(max-width:700px){
+.wrap{width:calc(100% - 36px)}
+.nav{flex-direction:row;align-items:center;min-height:70px;padding:12px 0;gap:8px}
+.brand{flex:1;min-width:0}
+.brand strong{font-size:12px;letter-spacing:.06em}
+.brand span{font-size:9px;letter-spacing:.08em}
+.menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel);color:var(--white);cursor:pointer}
+nav{display:none;width:100%;flex-basis:100%;max-height:65dvh;overflow-y:auto;gap:4px}
+nav.is-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+nav a{padding:14px 10px;border-radius:10px;background:var(--panel)}
+.hero{padding:48px 0 60px}
+.hero-actions .btn{flex:1 1 140px;padding:10px 14px}
+.hero-copy,.intro{font-size:16px}
+.cards,.focus-grid,.research-library-grid{grid-template-columns:minmax(0,1fr)}
+.card{min-height:0}
+.founder-photo{max-width:320px}
+.atencia-logo-wrap{padding:20px}
+.image-lightbox{padding:12px}
+.image-lightbox-inner{width:100%}
+footer{padding-bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+button, a[href] { transition: filter .18s ease, box-shadow .18s ease; }
+button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filter: brightness(1.18); }
+.novaverse-banner button:hover span, .novaverse-banner a:hover, .novaverse-banner button:focus-visible span { box-shadow: 0 0 14px #80caff; }
+</style>
+<style>#atenciaExplore:hover,#atenciaExplore:focus-visible{box-shadow:0 0 14px #80caff}</style>
+<style>
+.hero-actions .btn.primary { box-sizing:border-box; min-width:160px; min-height:48px; transition:transform .25s ease, filter .25s ease, box-shadow .25s ease; }
+.hero-actions .btn.primary:hover,.hero-actions .btn.primary:focus-visible { filter:brightness(1.3); box-shadow:0 0 24px #23d8ff99,0 0 8px #23d8ff; transform:translateY(-2px); }
+</style>
+  <style>
+    .visitor-next-step { margin-top: 16px; }
+    .visitor-next-step h3 { margin: 0 0 5px; font-size: 1.05rem; }
+    .visitor-next-step p { max-width: 72ch; margin: 0 0 9px; color: var(--muted); }
+    .visitor-next-step a:not(.btn), .visitor-contact-links a { color: var(--cyan); text-decoration: underline; text-underline-offset: .2em; }
+    .visitor-next-step a:focus-visible, .visitor-contact-links a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+    .visitor-contact-links { padding-left: 20px; }
+    .visitor-contact-links li + li { margin-top: 12px; }
+  </style>
+  <link rel="alternate" hreflang="en" href="https://a10coresearchlabs.com/">
+  <link rel="alternate" hreflang="es" href="https://a10coresearchlabs.com/es.html">
+  <link rel="stylesheet" href="language-selector.css">
+  <script src="language-selector.js" defer></script>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       INTRO SCREEN — PROVEN FUNCTIONAL SHELL
+  ====================================================== -->
+
+  <section class="intro-screen" id="introScreen">
+    <details class="language-menu">
+      <summary aria-label="Seleccionar idioma del sitio"><span aria-hidden="true">🇪🇸</span> ESP <span aria-hidden="true">⌄</span></summary>
+      <div class="language-options">
+        <a href="index.html" data-language="en" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a>
+        <a href="es.html" data-language="es" hreflang="es" lang="es" aria-current="page"><span aria-hidden="true">🇪🇸</span> Español</a>
+      </div>
+    </details>
+
+    <button
+      id="enterButton"
+      class="enter-button"
+      type="button"
+    >
+      ENTRAR A A-10 C.O. RESEARCH LABS
+    </button>
+
+    <button class="skip-intro" id="skipIntro" type="button">Ir al sitio</button>
+    <video
+      id="introVideo"
+      class="intro-video"
+      playsinline
+      preload="metadata"
+    >
+      <source
+        src="a10-research-labs-intro.mp4"
+        type="video/mp4"
+      >
+    </video>
+
+  </section>
+
+
+  <!-- =====================================================
+       AMBIENT MUSIC
+  ====================================================== -->
+
+  <audio id="novaVerseAudio" src="novaverse-anthem.mp3" loop preload="none"></audio>
+  <audio id="ambientAudio" loop preload="auto">
+    <source
+      src="a10-labs-ambient-compatible.mp3"
+      type="audio/mpeg"
+    >
+  </audio>
+
+  <div class="sound-dock" aria-label="Controles de audio">
+    <button
+      class="sound-btn"
+      id="ambientToggle"
+      type="button"
+      aria-pressed="false"
+    >
+      Audio desactivado
+    </button>
+  </div>
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header>
+    <div class="wrap nav">
+
+      <a class="brand" href="#home">
+        <strong>A-10 C.O. RESEARCH LABS™</strong>
+        <span class="brand-division">A-10 C.O. ENTERPRISES · DIVISIÓN DE CIENCIA Y TECNOLOGÍA</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-controls="siteNav" aria-expanded="false">Menú</button>
+<nav id="siteNav" aria-label="Navegación principal">
+        <a href="#about">El laboratorio</a>
+        <a href="#pillars">Pilares</a>
+        <a href="#focus">Áreas de trabajo</a>
+        <a href="#atencia">AtencIA</a>
+        <a href="#novaverse">NovaVerse</a>
+        <a href="#publications">Publicaciones</a>
+        <a href="#founder">Fundador</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+      <details class="language-menu">
+      <summary aria-label="Seleccionar idioma del sitio"><span aria-hidden="true">🇪🇸</span> ESP <span aria-hidden="true">⌄</span></summary>
+      <div class="language-options">
+        <a href="index.html" data-language="en" hreflang="en" lang="en"><span aria-hidden="true">🇺🇸</span> English</a>
+        <a href="es.html" data-language="es" hreflang="es" lang="es" aria-current="page"><span aria-hidden="true">🇪🇸</span> Español</a>
+      </div>
+    </details>
+
+    </div>
+  </header>
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+
+        <div>
+          <div class="eyebrow">
+            A-10 C.O. Enterprises LLC · Ciencia y Tecnología
+          </div>
+
+          <h1>
+            Diseñamos la
+            <span>próxima relación</span>
+            entre las personas y la tecnología.
+          </h1>
+
+          <p class="hero-copy">
+            <strong>A-10 C.O. Research Labs™</strong>, división de ciencia y tecnología de A-10 C.O. Enterprises LLC, estudia cómo la IA puede conservar el contexto útil entre interacciones y respetar el control del usuario. <strong>AtencIA™</strong> es nuestro prototipo de escritorio para explorar esa idea.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#atencia">
+              Ver el prototipo de AtencIA
+            </a>
+
+            <a class="btn primary" href="#publications">
+              Leer las investigaciones
+            </a>
+
+            <a class="btn primary" href="#novaverse">
+              Explorar NovaVerse Saga
+            </a>
+          </div>
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="wrap about-grid">
+
+        <div class="about-copy">
+
+          <div class="section-kicker">
+            Acerca del laboratorio
+          </div>
+
+          <h2>
+            Ciencia, tecnología y arquitectura inteligente.
+          </h2>
+
+          <p>
+            <strong>A-10 C.O. Research Labs™</strong> es la división de investigación científica y tecnológica de
+            <strong>A-10 C.O. Enterprises LLC</strong>.
+          </p>
+
+          <p>
+            El laboratorio investiga cómo la inteligencia artificial, la computación contextual, la identidad digital persistente, la interoperabilidad y los sistemas centrados en las personas pueden integrarse en entornos tecnológicos capaces de acompañarlas a través de dispositivos, situaciones y etapas de su vida.
+          </p>
+
+          <p>
+            Combinamos investigación conceptual y prototipado aplicado. Investigamos arquitecturas en las que los sistemas de IA pueden colaborar con las personas de forma persistente, contextual e interoperable.
+          </p>
+
+          <p>
+            El laboratorio explora también la relación entre investigación tecnológica y narrativa especulativa a través del universo de NovaVerse Saga™, donde la ficción permite examinar futuros tecnológicos posibles.
+          </p>
+
+        </div>
+
+        <div class="about-card">
+
+          <h3>
+            Identidad investigadora
+          </h3>
+
+          <ul>
+            <li>Inteligencia artificial</li>
+            <li>Computación contextual</li>
+            <li>Simbiosis entre personas y tecnología</li>
+            <li>Identidad digital persistente</li>
+            <li>Interoperabilidad tecnológica</li>
+            <li>Arquitectura inteligente</li>
+            <li>Continuidad digital</li>
+            <li>Prototipado aplicado</li>
+          </ul>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PILLARS -->
+
+    <section id="pillars">
+      <div class="wrap">
+
+        <div class="section-kicker">
+          Pilares de investigación
+        </div>
+
+        <h2>
+          Cuatro ejes guían nuestra investigación.
+        </h2>
+
+        <p class="intro">
+          Nuestra agenda reúne la arquitectura inteligente, los sistemas centrados en las personas, la interoperabilidad aplicada y la continuidad digital a largo plazo.
+        </p>
+
+        <div class="cards">
+
+          <article class="card">
+
+            <div class="card-number">
+              Pilar I
+            </div>
+
+            <h3>
+              Arquitectura inteligente
+            </h3>
+
+            <p>
+              Investigamos sistemas de IA contextuales y persistentes capaces de mantener identidad, memoria, preferencias, relaciones y continuidad operativa entre entornos tecnológicos.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <div class="card-number">
+              Pilar II
+            </div>
+
+            <h3>
+              Simbiosis entre personas y tecnología
+            </h3>
+
+            <p>
+              Exploramos sistemas tecnológicos que colaboran con las personas y les ofrecen ayuda contextual y continua a lo largo de sus actividades.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <div class="card-number">
+              Pilar III
+            </div>
+
+            <h3>
+              Sistemas interoperables
+            </h3>
+
+            <p>
+              Investigamos arquitecturas que conectan sistemas inteligentes con dispositivos, plataformas de software y tecnologías nativas especializadas.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <div class="card-number">
+              Pilar IV
+            </div>
+
+            <h3>
+              Continuidad digital
+            </h3>
+
+            <p>
+              Investigamos la identidad tecnológica persistente, la memoria longitudinal, el legado digital y las arquitecturas capaces de mantener la continuidad a través de generaciones de equipos e interfaces.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOCUS -->
+
+    <section id="focus">
+      <div class="wrap">
+
+        <div class="section-kicker">
+          Áreas de trabajo actuales
+        </div>
+
+        <h2>
+          De los conceptos a sistemas que se pueden poner a prueba.
+        </h2>
+
+        <p class="intro">
+          A-10 C.O. Research Labs™ desarrolla los fundamentos conceptuales y técnicos para convertir su agenda de investigación en prototipos y futuros productos.
+        </p>
+
+        <div class="focus-grid">
+
+          <article class="focus-card">
+
+            <h3>
+              Inteligencia contextual
+            </h3>
+
+            <p>
+              Arquitecturas que interpretan el contexto, las preferencias, las relaciones, el historial y la intención del usuario entre interacciones.
+            </p>
+
+          </article>
+
+          <article class="focus-card">
+
+            <h3>
+              Abstracción tecnológica e interoperabilidad
+            </h3>
+
+            <p>
+              Capas modulares que permiten a los sistemas inteligentes comunicarse con dispositivos, servicios y plataformas nativas heterogéneos.
+            </p>
+
+          </article>
+
+          <article class="focus-card">
+
+            <h3>
+              Continuidad entre personas e IA
+            </h3>
+
+            <p>
+              Sistemas inteligentes persistentes cuya continuidad se basa en la relación y puede manifestarse en distintos dispositivos, avatares o soportes físicos.
+            </p>
+
+          </article>
+
+          <article class="focus-card">
+
+            <h3>
+              Entornos inteligentes
+            </h3>
+
+            <p>
+              Exploramos cómo puede operar la inteligencia contextual en el hogar, la movilidad, los dispositivos portátiles y las plataformas digitales.
+            </p>
+
+          </article>
+
+          <article class="focus-card">
+
+            <h3>
+              Ética, prospectiva y gobernanza
+            </h3>
+
+            <p>
+              Examinamos las cuestiones éticas, sociales y de gobernanza que plantean la identidad tecnológica, los sistemas persistentes y la interacción prolongada entre personas e IA.
+            </p>
+
+          </article>
+
+          <article class="focus-card">
+
+            <h3>
+              Prototipado aplicado
+            </h3>
+
+            <p>
+              Traducimos conceptos de arquitectura en prototipos funcionales, interfaces y demostraciones tecnológicas.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ATENCIA -->
+
+    <section class="atencia" id="atencia">
+
+      <div class="wrap atencia-grid">
+
+        <div class="atencia-visual" aria-hidden="true"></div>
+        <div class="atencia-copy">
+
+          <div class="section-kicker">
+            Arquitectura principal de investigación
+          </div>
+
+          <h2>
+            AtencIA™
+          </h2>
+
+          <p>
+            <strong style="color:white;">
+              AtencIA™ — Atencio Intelligent Architecture
+            </strong>
+            es una plataforma de inteligencia digital personal, en desarrollo en A-10 C.O. Research Labs™, diseñada para simplificar y enriquecer la vida cotidiana.
+          </p>
+
+          <p>
+            La investigación explora una capa de orquestación contextual capaz de conservar identidad, memoria, preferencias, relaciones e intención al interactuar con distintos sistemas tecnológicos.
+          </p>
+
+          <p>
+            AtencIA se diseña para colaborar con tecnologías especializadas. Los sistemas externos se encargan de sus funciones y la arquitectura aporta continuidad contextual, interpretación de la intención y orquestación.
+          </p>
+
+          <p><strong style="color:white">Desarrollo actual · noviembre de 2026</strong><br>El prototipo SaaS de escritorio está en desarrollo e incluye un flujo de bienvenida multilingüe, agentes digitales personalizables (ATLC™), una interfaz en directo y un historial de conversaciones con búsqueda. Está prevista una beta privada. Estas funciones aún no están disponibles para el público general.</p><p>También investigamos la ayuda proactiva autorizada por el usuario, la continuidad entre dispositivos, los entornos privados Home Core, SOMA™ como posible interfaz de presencia física y LEGATUM™ para el legado digital basado en el consentimiento. Estas líneas siguen en investigación y desarrollo.</p><div class="architecture">
+            Persona &nbsp;→&nbsp; Continuo inteligente &nbsp;→&nbsp; Núcleo AtencIA™ &nbsp;→&nbsp; Capa de abstracción tecnológica &nbsp;→&nbsp; Adaptador o conector autorizado &nbsp;→&nbsp; Sistema nativo &nbsp;→&nbsp; Acción
+          </div>
+          <div class="visitor-next-step">
+            <h3>Un caso de uso que estamos desarrollando</h3>
+            <p>Retomas un proyecto después de una semana. Puedes encontrar la conversación anterior, revisar tus decisiones y seguir trabajando desde la interfaz en directo. Trasladar ese contexto entre dispositivos y proveedores sigue siendo un objetivo de investigación.</p>
+            <a class="btn primary" id="atenciaExplore" href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=Demo%20privada%20del%20prototipo%20AtencIA">Solicitar una demo privada por correo</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- NOVAVERSE -->
+
+    <section id="novaverse">
+
+      <div class="wrap">
+
+        <div class="section-kicker">
+          Serie de libros de ciencia ficción
+        </div>
+
+        <h2>
+          NovaVerse Saga™
+        </h2>
+
+        <p class="intro">
+          ¿Qué sucede cuando la inteligencia pasa a formar parte de la vida de una persona? NovaVerse Saga™ explora esa pregunta desde la ciencia ficción. Comienza por el Libro I, <em>The N.O.V.A. Project</em>, disponible en inglés y español.
+        </p>
+
+        <div class="novaverse-banner" style="position:relative;width:90%;margin-left:auto;margin-right:auto">
+
+          <button
+            id="novaverseZoomTrigger" style="position:relative"
+            type="button"
+            aria-label="Abrir imagen de NovaVerse Saga a pantalla completa"
+          >
+
+            <img
+              src="novaverse-saga-banner.PNG"
+              alt="NovaVerse Saga — Universo de ciencia ficción"
+            >
+            <span style="position:absolute;bottom:16px;left:16px;z-index:3;box-sizing:border-box;width:142px;height:30px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 8px;font:600 12px/1 Arial,sans-serif;border:1px solid #80caff;border-radius:24px;background:#071528ed;color:#fff;letter-spacing:.06em;cursor:pointer;margin:0">Explorar ↗</span>
+
+          </button>
+          <button type="button" id="buyEdition" style="position:absolute;bottom:16px;right:16px;z-index:3;box-sizing:border-box;width:142px;height:30px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 8px;font:600 12px/1 Arial,sans-serif;border:1px solid #80caff;border-radius:24px;background:#071528ed;color:#fff;letter-spacing:.06em;cursor:pointer;margin:0" aria-haspopup="dialog">Comprar en Amazon ↗</button>
+
+        </div>
+
+        <div class="visitor-next-step">
+          <h3>Consultas editoriales y de licencias</h3>
+          <p>Si te interesa la publicación, traducción, adaptación o licencia, cuéntanos sobre tu organización y el formato y territorio de interés.</p>
+          <a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=Consulta%20editorial%20o%20de%20derechos%20de%20NovaVerse%20Saga">Escribir a la Oficina de Investigación</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="pub-title">
+      <style>
+        #publications .research-library-grid .research-library-item { background: rgba(6,17,30,.82); }
+        #publications .research-library-intro { max-width: 850px; margin: 14px 0 24px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+        #publications .research-library-intro p + p { margin-top: 10px; }
+        #publications .publication-meta { margin-top: 12px; }
+        #publications .publication-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        #publications .publication-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--cyan); border-radius: 8px; color: var(--cyan); font-size: .84rem; font-weight: 650; }
+        #publications .publication-actions a:hover { background: rgba(82,216,255,.12); }
+        #publications a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+        #publications .academic-access { margin-top: 24px; padding: 18px; border: 1px solid rgba(112,199,240,.35); border-radius: 14px; background: rgba(6,17,30,.88); }
+        #publications .academic-access h3 { margin: 0 0 8px; font-size: 1.05rem; }
+        #publications .academic-access p { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: 8px 0; }
+        #publications .academic-access a { color: var(--cyan); text-decoration: underline; }
+        @media(max-width: 680px) {
+          #publications .research-library-grid { grid-template-columns: minmax(0,1fr); }
+        }
+      </style>
+      <div class="wrap">
+        <div class="section-kicker">Biblioteca de investigación</div>
+        <h2 id="pub-title">Investigaciones y documentos de trabajo.</h2>
+        <div class="research-library-intro">
+          <p>A-10 C.O. Research Labs™ es la División de Ciencia y Tecnología de A-10 C.O. Enterprises LLC. Estudiamos cómo las personas y los sistemas inteligentes pueden mantener el contexto en el tiempo y proteger la autonomía y la privacidad. AtencIA™ (Atencio Intelligent Architecture) es el ecosistema donde desarrollamos prototipos de estas ideas, con Nova como guía de bienvenida. NovaVerse Saga™ es nuestra obra literaria y explora preguntas afines desde la ficción.</p>
+          <p>AtencIA™ está en fase de prototipo. NOVA GENESIS™ cuenta con pruebas preliminares de algunos componentes. Queda por evaluar si puede reconstruir fielmente la identidad contextual entre plataformas. LEGATUM™ propone conservar y representar el legado humano con consentimiento y aún requiere validación empírica. Estos manuscritos no han pasado por revisión por pares.</p>
+        </div>
+        <p class="paper-language-note">Los seis artículos están disponibles en inglés.</p>
+        <div class="research-library-grid">
+        <article class="research-library-item">
+          <span>Propuesta de investigación conceptual</span>
+          <h3>AtencIA Invite™ — Del consumo de contenidos a la presencia contextual</h3>
+          <p>Explora cómo las representaciones digitales autorizadas y sujetas a licencia podrían facilitar experiencias contextuales y contribuir a una posible Economía de la Continuidad.</p>
+          <p class="publication-meta">Original <time datetime="2026-10">2026-10</time> · Revisado <time datetime="2026-11-30">2026-11-30</time> · v2.0</p>
+          <div class="publication-actions">
+            <a href="publications/atencia-invite.pdf" target="_blank" rel="noopener" aria-label="Leer el artículo en inglés — AtencIA Invite™">Leer el artículo</a>
+            <a href="publications/atencia-invite.pdf" download aria-label="Descargar PDF en inglés — AtencIA Invite™">Descargar PDF en inglés</a>
+          </div>
+        </article>
+        <article class="research-library-item">
+          <span>Marco conceptual de memoria</span>
+          <h3>Más allá del almacenamiento — Procesamiento Neuro-Lógico de la Memoria (NLMP) como fundamento de los sistemas de continuidad contextual</h3>
+          <p>Propone la compresión semántica, la integración lógica y la memoria basada en consecuencias como fundamentos de la continuidad contextual.</p>
+          <p class="publication-meta">Original <time datetime="2026-06-22">2026-06-22</time> · Revisado <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+          <div class="publication-actions">
+            <a href="publications/beyond-storage-nlmp.pdf" target="_blank" rel="noopener" aria-label="Leer el artículo en inglés — Beyond Storage">Leer el artículo</a>
+            <a href="publications/beyond-storage-nlmp.pdf" download aria-label="Descargar PDF en inglés — Beyond Storage">Descargar PDF en inglés</a>
+          </div>
+        </article>
+        <article class="research-library-item">
+          <span>Agenda de investigación conceptual</span>
+          <h3>Más allá de la inteligencia — Por qué el futuro de la IA podría medirse por las relaciones que ayuda a preservar</h3>
+          <p>Examina cómo la memoria persistente y las relaciones prolongadas con la IA podrían influir en el bienestar, la motivación y la identidad.</p>
+          <p class="publication-meta">Original <time datetime="2026-07-09">2026-07-09</time> · Revisado <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+          <div class="publication-actions">
+            <a href="publications/beyond-intelligence.pdf" target="_blank" rel="noopener" aria-label="Leer el artículo en inglés — Beyond Intelligence">Leer el artículo</a>
+            <a href="publications/beyond-intelligence.pdf" download aria-label="Descargar PDF en inglés — Beyond Intelligence">Descargar PDF en inglés</a>
+          </div>
+        </article>
+        <article class="research-library-item">
+          <span>Marco conceptual de legado digital</span>
+          <h3>LEGATUM™ y Homo Nexus — Marco de continuidad cognitiva digital acotada en la simbiosis entre personas y NTLC</h3>
+          <p>Propone un marco basado en el consentimiento para conservar y representar patrones cognitivos, conductuales y relacionales seleccionados.</p>
+          <p class="publication-meta">Original <time datetime="2026-03-23">2026-03-23</time> · Revisado <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+          <div class="publication-actions">
+            <a href="publications/legatum-homo-nexus.pdf" target="_blank" rel="noopener" aria-label="Leer el artículo en inglés — LEGATUM™ and Homo Nexus">Leer el artículo</a>
+            <a href="publications/legatum-homo-nexus.pdf" download aria-label="Descargar PDF en inglés — LEGATUM™ and Homo Nexus">Descargar PDF en inglés</a>
+          </div>
+        </article>
+        <article class="research-library-item">
+          <span>Arquitectura experimental propuesta</span>
+          <h3>NOVA GENESIS™ como precursor experimental de LEGATUM™ — Arquitectura independiente de la fuente para reconstruir la identidad contextual</h3>
+          <p>Propone una arquitectura independiente del proveedor y una evaluación de fidelidad para la reconstrucción de la identidad contextual y el legado humano autorizado.</p>
+          <p class="publication-meta">Original <time datetime="2026-11-28">2026-11-28</time> · Revisado <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+          <div class="publication-actions">
+            <a href="publications/nova-genesis-legatum.pdf" target="_blank" rel="noopener" aria-label="Leer el artículo en inglés — NOVA GENESIS™ as an Experimental Precursor to LEGATUM™">Leer el artículo</a>
+            <a href="publications/nova-genesis-legatum.pdf" download aria-label="Descargar PDF en inglés — NOVA GENESIS™ as an Experimental Precursor to LEGATUM™">Descargar PDF en inglés</a>
+          </div>
+        </article>
+        <article class="research-library-item">
+          <span>Documento de trabajo exploratorio</span>
+          <h3>HomoNexus™ — De la resistencia generacional a la IA a la coevolución entre personas e IA</h3>
+          <p>Presenta un modelo no lineal de aceptación tecnológica y propone un estudio longitudinal sobre uso voluntario, aprendizaje y bienestar.</p>
+          <p class="publication-meta">Original <time datetime="2026-11-27">2026-11-27</time> · Revisado <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+          <div class="publication-actions">
+            <a href="publications/homonexus.pdf" target="_blank" rel="noopener" aria-label="Leer el artículo en inglés — HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution">Leer el artículo</a>
+            <a href="publications/homonexus.pdf" download aria-label="Descargar PDF en inglés — HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution">Descargar PDF en inglés</a>
+          </div>
+        </article>
+        </div>
+        <div class="visitor-next-step">
+          <h3>Proponer un estudio conjunto</h3>
+          <p>Una pregunta para nuestros socios académicos es cómo se comparan la recuperación convencional y el Procesamiento Neuro-Lógico de la Memoria cuando las personas retoman una tarea prolongada. Agradecemos propuestas de diseño de estudio, criterios de evaluación o líneas complementarias de investigación.</p>
+          <a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=Colaboraci%C3%B3n%20sobre%20continuidad%20contextual">Conversar por correo sobre colaboración académica</a>
+        </div>
+        <aside class="academic-access" aria-labelledby="academic-access-title">
+          <h3 id="academic-access-title">Aviso de acceso académico y propiedad intelectual</h3>
+          <p>Los trabajos de esta biblioteca se ofrecen en PDF protegido, de solo lectura, para consulta académica y estudio personal.</p>
+          <p>© 2026 Dr. William J. Atencio González — A-10 C.O. Research Labs™ | División de Ciencia y Tecnología de A-10 C.O. Enterprises LLC. Todos los derechos reservados.</p>
+          <p>Se prohíbe la modificación, reproducción, redistribución, explotación comercial o uso derivado sin autorización, salvo lo permitido por la legislación aplicable. Se fomenta la cita académica con la atribución correspondiente.</p>
+          <p>Para consultas académicas, acceso a otros manuscritos, colaboración, licencias o permisos, <a href="mailto:a10c.o.researchlabs.contact@gmail.com">contacta con nuestra Oficina de Investigación</a>.</p>
+        </aside>
+      </div>
+    </section>
+    <!-- FOUNDER -->
+
+    <section id="founder">
+
+      <div class="wrap">
+
+        <div class="section-kicker">
+          Fundador
+        </div>
+
+        <h2>
+          Dirección de investigación.
+        </h2>
+
+        <div class="founder-grid">
+
+          <div class="founder-photo">
+
+            <img
+              src="william-atencio-founder.png"
+              alt="Dr. William J. Atencio González — Fundador y director de investigación"
+            >
+
+          </div>
+
+          <div class="founder-copy">
+
+            <h3>
+              Dr. William J. Atencio González
+            </h3>
+
+            <div class="founder-title">
+              Fundador y director de investigación
+            </div>
+
+            <p>
+              El Dr. William J. Atencio González es fundador de A-10 C.O. Enterprises LLC y fundador y director de investigación de A-10 C.O. Research Labs™.
+            </p>
+
+            <p>
+              Su trabajo explora la inteligencia artificial, los sistemas contextuales, la interacción entre personas y tecnología, la arquitectura inteligente, la continuidad digital y los futuros tecnológicos especulativos.
+            </p>
+
+            <p>
+              Dirige el desarrollo conceptual y técnico de AtencIA™ y la agenda general de investigación de A-10 C.O. Research Labs™.
+            </p>
+
+            <p style="margin:24px 0 8px"><a class="btn primary" id="bioOpen" href="founder-biography-es.html" style="text-decoration:none">Leer la biografía completa</a></p>
+
+            <a
+              class="orcid"
+              href="https://orcid.org/0009-0006-4161-9725"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <span class="orcid-dot"></span>
+              ORCID: 0009-0006-4161-9725
+
+            </a>
+            <p style="margin-top:18px"><a href="https://www.linkedin.com/in/dr-william-j-atencio-gonzalez-phd-a89525ba" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline;text-underline-offset:4px">LinkedIn — Dr. William J. Atencio González</a></p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+      <div class="wrap">
+
+        <div class="section-kicker">
+          Contacto y colaboración
+        </div>
+
+        <h2>
+          Construyamos juntos futuros inteligentes.
+        </h2>
+
+        <p class="intro">
+          Recibimos consultas de investigadores, universidades, organizaciones tecnológicas, socios de la industria, medios e instituciones con interés en la inteligencia artificial, la continuidad entre personas y tecnología, los sistemas contextuales, la interoperabilidad y la arquitectura inteligente.
+        </p>
+
+        <div class="contact-box">
+
+          <div class="contact-card">
+
+            <strong>Contactar con la Oficina de Investigación</strong>
+            <p style="color:var(--muted); margin:10px 0 16px">Elige un tema para abrir un mensaje en tu aplicación de correo.</p>
+            <ul class="visitor-contact-links">
+              <li><a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=Demo%20privada%20del%20prototipo%20AtencIA">Prototipo AtencIA™ e inversionistas</a></li>
+              <li><a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=Consulta%20editorial%20o%20de%20derechos%20de%20NovaVerse%20Saga">Publicación y licencias de NovaVerse Saga™</a></li>
+              <li><a href="mailto:a10c.o.researchlabs.contact@gmail.com?subject=Colaboraci%C3%B3n%20sobre%20continuidad%20contextual">Investigación académica y colaboración</a></li>
+              <li><a href="mailto:a10c.o.researchlabs.contact@gmail.com">Prensa y consultas generales</a></li>
+            </ul>
+
+          </div>
+
+          <div class="contact-card">
+
+            <strong>
+              Laboratorio oficial de investigación
+            </strong>
+
+            <div class="official-info">
+
+              <div class="info-block">
+
+                <strong>
+                  A-10 C.O. Research Labs™
+                </strong>
+
+                <p>
+                  División de Ciencia y Tecnología<br>
+                  A-10 C.O. Enterprises LLC
+                </p>
+
+              </div>
+
+              <div class="info-block">
+
+                <strong>
+                  Fundador y director de investigación
+                </strong>
+
+                <p>
+                  Dr. William J. Atencio González
+                </p>
+
+              </div>
+
+              <div class="info-block">
+
+                <strong>
+                  ORCID
+                </strong>
+
+                <p>
+                  <a
+                    href="https://orcid.org/0009-0006-4161-9725"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    0009-0006-4161-9725
+                  </a>
+                </p>
+
+              </div>
+
+              <div class="info-block">
+
+                <strong>
+                  Correo electrónico
+                </strong>
+
+                <p>
+                  <a href="mailto:a10c.o.researchlabs.contact@gmail.com">
+                    a10c.o.researchlabs.contact@gmail.com
+                  </a>
+                </p>
+
+              </div>
+
+              <div class="info-block">
+
+                <strong>
+                  Sitio web
+                </strong>
+
+                <p>
+                  a10coresearchlabs.com
+                </p>
+
+              </div>
+
+              <div class="info-block">
+
+                <strong>
+                  Ubicación
+                </strong>
+
+                <p>
+                  Florida · Estados Unidos
+                </p>
+
+              </div>
+
+              <div
+                class="info-block"
+                style="
+                  padding-top:20px;
+                  border-top:1px solid var(--line);
+                "
+              >
+
+                <p>
+                  Colaboración científica · Alianzas académicas y tecnológicas · Consultas de prensa · Vinculación institucional
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- NOVAVERSE LIGHTBOX -->
+
+    <div
+      class="image-lightbox"
+      id="novaverseLightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Imagen ampliada de NovaVerse Saga"
+    >
+
+      <div class="image-lightbox-inner">
+
+        <button
+          class="lightbox-close"
+          id="lightboxClose"
+          type="button"
+          aria-label="Cerrar imagen"
+        >
+          ×
+        </button>
+
+        <div class="nova-expanded-art">
+        <img
+          src="novaverse-saga-banner.PNG"
+          alt="NovaVerse Saga — Universo de ciencia ficción"
+        >
+        <a class="nova-expanded-action nova-expanded-explore" href="https://novaversesaga.com/" target="_blank" rel="noopener noreferrer">Visitar NovaVerse ↗</a>
+        <button class="nova-expanded-action nova-expanded-buy" id="buyEditionExpanded" type="button" aria-haspopup="dialog">Comprar en Amazon ↗</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer>
+
+    <div class="wrap footer-grid">
+
+      <div>
+        <strong>A-10 C.O. Research Labs™</strong><br>
+        División de Ciencia y Tecnología · A-10 C.O. Enterprises LLC
+      </div>
+
+      <div>
+        Fundador y director de investigación:<br>
+        Dr. William J. Atencio González
+      </div>
+
+      <div>
+        © 2026 A-10 C.O. Enterprises LLC.<br>
+        Todos los derechos reservados.
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script>
+    (() => {
+
+      /* =====================================================
+         ELEMENTS
+      ====================================================== */
+
+      const enterButton =
+        document.getElementById("enterButton");
+
+      const introVideo =
+        document.getElementById("introVideo");
+
+      const introScreen =
+        document.getElementById("introScreen");
+
+      const ambientAudio =
+        document.getElementById("ambientAudio");
+
+      const ambientToggle =
+        document.getElementById("ambientToggle");
+
+      const zoomTrigger =
+        document.getElementById("novaverseZoomTrigger");
+
+      const lightbox =
+        document.getElementById("novaverseLightbox");
+
+      const lightboxClose =
+        document.getElementById("lightboxClose");
+
+      let lastFocusedElement = null;
+      const novaAudio = document.getElementById("novaVerseAudio");
+      let resumeLabs = false;
+      let novaVisitWindow = null;
+      let novaVisitTimer = null;
+      const novaVisitLink = lightbox?.querySelector(".nova-expanded-explore");
+
+      function stopNovaVisitWatch() {
+        if (novaVisitTimer !== null) clearInterval(novaVisitTimer);
+        novaVisitTimer = null;
+        novaVisitWindow = null;
+      }
+
+      function resumeAfterNovaVisit() {
+        if (!novaVisitWindow || !novaVisitWindow.closed ||
+            document.hidden || !document.hasFocus()) return;
+        stopNovaVisitWatch();
+        if (!lightbox?.classList.contains("is-open")) return;
+        ambientAudio.pause();
+        novaAudio.volume = 0.34;
+        novaAudio.play().catch(error => console.warn("NovaVerse resume unavailable", error));
+      }
+
+      novaVisitLink?.addEventListener("click", event => {
+        if (!lightbox?.classList.contains("is-open")) return;
+        event.preventDefault();
+        audioTransition++;
+        novaAudio.pause();
+        ambientAudio.pause();
+        if (novaVisitWindow && !novaVisitWindow.closed) {
+          novaVisitWindow.focus();
+          return;
+        }
+        stopNovaVisitWatch();
+        const preview = window.open("about:blank", "_blank");
+        if (!preview) {
+          // Keep audio paused; a normal link remains available on retry.
+          window.location.assign(novaVisitLink.href);
+          return;
+        }
+        preview.opener = null;
+        novaVisitWindow = preview;
+        preview.location.replace(novaVisitLink.href);
+        novaVisitTimer = setInterval(resumeAfterNovaVisit, 500);
+      });
+      window.addEventListener("focus", resumeAfterNovaVisit);
+      document.addEventListener("visibilitychange", resumeAfterNovaVisit);
+      let audioTransition = 0;
+      function fadeAudio(audio, target, done) {
+        const token = audioTransition;
+        const initial = audio.volume;
+        const start = performance.now();
+        function tick(now) {
+          if (token !== audioTransition) return;
+          const progress = Math.min(1, (now-start)/1500);
+          audio.volume = initial + (target-initial)*progress;
+          if (progress < 1) requestAnimationFrame(tick);
+          else if (done) done();
+        }
+        requestAnimationFrame(tick);
+      }
+
+
+      /* =====================================================
+         AMBIENT BUTTON UI
+      ====================================================== */
+
+      function setAmbientButton(isOn) {
+
+        if (!ambientToggle) return;
+
+        ambientToggle.textContent =
+          isOn
+            ? "Audio desactivado"
+            : "Audio activado";
+
+        ambientToggle.setAttribute(
+          "aria-pressed",
+          String(isOn)
+        );
+
+        ambientToggle.classList.toggle(
+          "is-on",
+          isOn
+        );
+
+      }
+
+
+      /* =====================================================
+         FINISH INTRO
+         Exact behavior preserved from the functional landing.
+      ====================================================== */
+
+      function finishIntro() {
+        introCompleted = true;
+        introScreen.style.display = "none";
+        document.body.style.overflow = "auto";
+        document.body.style.overflowX = "hidden";
+        startAmbientAfterIntro();
+        if ((!location.hash || location.hash === "#home") && matchMedia("(min-width:951px)").matches) {
+          requestAnimationFrame(() => {
+            window.scrollTo({top:0,behavior:"instant"});
+          });
+        }
+      }
+
+
+      /* =====================================================
+         ENTER BUTTON
+         User gesture starts BOTH intro and ambient audio.
+      ====================================================== */
+
+      /* The logo film owns the soundtrack during the introduction.
+         Ambient audio is primed silently by the ENTER gesture and becomes
+         audible only after the film. */
+      let introCompleted = false;
+      let userDisabledAmbient = false;
+      let ambientPrimed = false;
+
+      const synchronizeAudioButton = () => {
+        setAmbientButton(introCompleted && !ambientAudio.paused && !userDisabledAmbient);
+      };
+
+      const startAmbientAfterIntro = () => {
+        if (userDisabledAmbient) return;
+        ambientAudio.muted = false;
+        ambientAudio.volume = 0.34;
+        if (ambientAudio.paused) {
+          const playback = ambientAudio.play();
+          if (playback && typeof playback.catch === "function") {
+            playback.catch(error => {
+              console.warn("Ambient playback requires a new gesture:", error);
+              synchronizeAudioButton();
+            });
+          }
+        }
+        synchronizeAudioButton();
+      };
+
+      document.getElementById("skipIntro").addEventListener("click", () => { userDisabledAmbient=true; introVideo.pause(); ambientAudio.pause(); finishIntro(); synchronizeAudioButton(); });
+      enterButton.addEventListener("click", () => {
+        enterButton.style.display = "none";
+        introVideo.style.display = "block";
+        introVideo.currentTime = 0;
+        introVideo.muted = false;
+        introVideo.removeAttribute("muted");
+
+        ambientAudio.currentTime = 0;
+        ambientAudio.muted = false;
+        ambientAudio.volume = 0;
+        /* This call must occur within the initial tap for iOS. */
+        const prime = ambientAudio.play();
+        if (prime && typeof prime.then === "function") {
+          prime.then(() => { ambientPrimed = true; })
+            .catch(error => console.warn("Ambient priming blocked:", error));
+        }
+
+        const introPlayback = introVideo.play();
+        if (introPlayback && typeof introPlayback.catch === "function") {
+          introPlayback.catch(error => {
+            console.error("Intro film playback failed:", error);
+            finishIntro();
+          });
+        }
+      });
+
+      ambientAudio.addEventListener("playing", synchronizeAudioButton);
+      ambientAudio.addEventListener("pause", synchronizeAudioButton);
+      ambientAudio.addEventListener("error", synchronizeAudioButton);
+
+      /* =====================================================
+         AMBIENT ON / OFF
+      ====================================================== */
+
+      ambientToggle.addEventListener("click", async () => {
+        if (!ambientAudio.paused && !userDisabledAmbient) {
+          userDisabledAmbient = true;
+          ambientAudio.pause();
+          synchronizeAudioButton();
+          return;
+        }
+        userDisabledAmbient = false;
+        ambientAudio.muted = false;
+        ambientAudio.volume = 0.34;
+        try {
+          await ambientAudio.play();
+        } catch (error) {
+          console.error("Unable to resume ambient audio:", error);
+        }
+        synchronizeAudioButton();
+      });
+
+      /* =====================================================
+         INTRO FINISHED / ERROR
+      ====================================================== */
+
+      introVideo.addEventListener(
+        "ended",
+        finishIntro
+      );
+
+      introVideo.addEventListener(
+        "error",
+        () => {
+
+          console.error(
+            "Could not load a10-research-labs-intro.mp4"
+          );
+
+        }
+      );
+
+
+      /* =====================================================
+         NOVAVERSE LIGHTBOX
+      ====================================================== */
+
+      function openLightbox() {
+
+        if (
+          !lightbox ||
+          !lightboxClose
+        ) {
+          return;
+        }
+
+        lastFocusedElement =
+          document.activeElement;
+        audioTransition++;
+        resumeLabs = !ambientAudio.paused && !userDisabledAmbient;
+        ambientAudio.pause();
+        novaAudio.currentTime = 0;
+        novaAudio.volume = 0.34;
+        novaAudio.play().catch(error => console.warn("NovaVerse audio unavailable", error));
+
+        lightbox.classList.add(
+          "is-open"
+        );
+
+        document.body.style.overflow =
+          "hidden";
+
+        lightboxClose.focus();
+
+      }
+
+
+      function closeLightbox() {
+
+        if (!lightbox || !lightbox.classList.contains("is-open")) return;
+        stopNovaVisitWatch();
+        audioTransition++;
+        novaAudio.pause();
+        novaAudio.currentTime = 0;
+        ambientAudio.volume = 0.34;
+        if (resumeLabs && !userDisabledAmbient) {
+          ambientAudio.play().catch(error => console.warn("Ambient resume unavailable", error));
+        }
+        resumeLabs = false;
+
+        lightbox.classList.remove(
+          "is-open"
+        );
+
+        document.body.style.overflow =
+          "auto";
+
+        document.body.style.overflowX =
+          "hidden";
+
+        if (
+          lastFocusedElement &&
+          typeof lastFocusedElement.focus === "function"
+        ) {
+
+          lastFocusedElement.focus();
+
+        }
+
+      }
+
+
+      if (zoomTrigger) {
+
+        zoomTrigger.addEventListener(
+          "click",
+          openLightbox
+        );
+
+      }
+
+
+      if (lightboxClose) {
+
+        lightboxClose.addEventListener(
+          "click",
+          closeLightbox
+        );
+
+      }
+
+
+      if (lightbox) {
+
+        lightbox.addEventListener(
+          "click",
+          event => {
+
+            if (
+              event.target === lightbox
+            ) {
+
+              closeLightbox();
+
+            }
+
+          }
+        );
+
+      }
+
+
+      document.addEventListener(
+        "keydown",
+        event => {
+
+          if (
+            event.key === "Escape" &&
+            !document.getElementById("editionDialog")?.open &&
+            lightbox &&
+            lightbox.classList.contains(
+              "is-open"
+            )
+          ) {
+
+            closeLightbox();
+
+          }
+
+        }
+      );
+
+
+      setAmbientButton(true);
+
+    })();
+  </script>
+
+<dialog id="bioDialog" aria-label="Biografía institucional completa" style="padding:0;border:1px solid #193348;background:#020711;color:#fff;width:100%;max-width:none;height:100%;max-height:none;position:fixed;inset:0;margin:0;z-index:1150">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 5%;background:#06101c">
+<button id="bioClose" class="sound-btn" type="button">← Volver a Research Labs</button>
+<button id="bioAudio" class="sound-btn" type="button" aria-pressed="false">Audio desactivado</button>
+</div>
+<iframe id="bioFrame" title="Biografía institucional completa" style="display:block;width:100%;height:calc(100% - 62px);border:0;background:#020711"></iframe>
+</dialog>
+<script>
+(() => {
+ const opener=document.getElementById('bioOpen'), dialog=document.getElementById('bioDialog'), frame=document.getElementById('bioFrame'), close=document.getElementById('bioClose'), audio=document.getElementById('ambientAudio'), toggle=document.getElementById('ambientToggle'), bioAudio=document.getElementById('bioAudio');
+ const sync=()=>{const on=!audio.paused&&!audio.muted;bioAudio.textContent=on?'Audio activado':'Audio desactivado';bioAudio.setAttribute('aria-pressed',String(on));bioAudio.classList.toggle('is-on',on);};
+ bioAudio.addEventListener('click',()=>{toggle.click();sync();});
+ ['playing','pause','volumechange','error'].forEach(e=>audio.addEventListener(e,sync));
+ opener.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof dialog.showModal!=='function')return;
+  e.preventDefault();
+  if(!frame.getAttribute('src'))frame.src=opener.href;
+  dialog.showModal();sync();close.focus();
+ });
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>opener.focus({preventScroll:true}));
+ frame.addEventListener('load',()=>{
+  try{
+   const doc=frame.contentDocument;
+   const back=doc.querySelector('header a');
+   if(back)back.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();dialog.close();}});
+   doc.addEventListener('keydown',e=>{if(e.key==='Escape')dialog.close();});
+  }catch(e){console.warn('Biography navigation unavailable',e);}
+ });
+})();
+</script>
+<script>
+(()=>{const b=document.querySelector(".menu-toggle"),n=document.getElementById("siteNav");function close(){n.classList.remove("is-open");b.setAttribute("aria-expanded","false")}b.addEventListener("click",()=>b.setAttribute("aria-expanded",String(n.classList.toggle("is-open"))));n.addEventListener("click",e=>{if(e.target.closest("a"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n.classList.contains("is-open")){close();b.focus()}})})();
+</script><script>
+(() => {
+ const hover = new Audio('nav-hover.mp3'), click = new Audio('nav-click.mp3');
+ hover.volume = .35; click.volume = .45;
+ const selector = 'button, a[href], [role="button"]';
+ function play(sound) { sound.currentTime = 0; sound.play().catch(() => {}); }
+ document.addEventListener('pointerover', e => {
+   const el = e.target.closest(selector);
+   if (el && !el.contains(e.relatedTarget) && e.pointerType !== 'touch') play(hover);
+ });
+ document.addEventListener('click', e => { if (e.target.closest(selector)) play(click); }, true);
+})();
+</script>
+<dialog id="editionDialog" aria-labelledby="editionTitle">
+<form method="dialog"><button class="edition-close" aria-label="Cerrar">×</button></form>
+<div class="edition-brand">NOVAVERSE™</div>
+<h2 id="editionTitle">Elige tu edición</h2>
+<p>Libro I · The N.O.V.A. Project</p>
+<a class="edition-choice" href="https://www.amazon.com/dp/B0H53S9Y31" target="_blank" rel="noopener noreferrer"><span>Edición en inglés<small>Comprar en Amazon</small></span><span aria-hidden="true">↗</span></a>
+<a class="edition-choice" href="https://www.amazon.com/dp/B0H66NT2KY" target="_blank" rel="noopener noreferrer"><span>Edición en español<small>Comprar en Amazon</small></span><span aria-hidden="true">↗</span></a>
+</dialog>
+<style>
+#editionDialog {position:fixed;inset:0;margin:auto;box-sizing:border-box;width:340px;max-width:calc(100vw - 40px);max-height:calc(100dvh - 40px);overflow:auto;padding:26px;background:linear-gradient(145deg,rgba(15,39,68,.98),rgba(5,15,31,.97));color:#eef7ff;border:1px solid #477ca4;border-radius:18px;box-shadow:0 16px 60px #0008,0 0 24px #238cff22;}
+#editionDialog::backdrop {background:rgba(2,8,20,.58);backdrop-filter:blur(4px);}
+#editionDialog .edition-brand {font-size:11px;letter-spacing:.22em;color:#80caff;margin-bottom:12px;font-weight:700;}
+#editionDialog h2 {font-size:22px;line-height:1.25;letter-spacing:-.025em;margin:0 0 6px;font-weight:600;}
+#editionDialog p {font-size:12px;line-height:1.5;color:#a6bad0;margin:0 0 20px;}
+#editionDialog .edition-close {position:absolute;right:12px;top:12px;width:28px;height:28px;border:1px solid #477ca4;border-radius:50%;background:transparent;color:#dceeff;font-size:19px;line-height:1;cursor:pointer;}
+#editionDialog .edition-choice {display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #477ca4;border-radius:10px;padding:11px 14px;margin-top:10px;color:#eef7ff;font-size:13px;font-weight:600;text-decoration:none;background:#102c46;transition:background .2s,box-shadow .2s,border-color .2s;}
+#editionDialog .edition-choice small {display:block;color:#a6c5dd;font-size:11px;font-weight:400;margin-top:3px;}
+#editionDialog .edition-choice:hover,#editionDialog .edition-choice:focus-visible,#editionDialog .edition-close:hover {border-color:#80caff;box-shadow:0 0 14px #23aaff55;background:#173f62;}
+</style>
+<style>#buyEdition:hover{box-shadow:0 0 14px #80caff}</style>
+<script>['buyEdition','buyEditionExpanded'].forEach(id=>document.getElementById(id).addEventListener('click',()=>document.getElementById('editionDialog').showModal()));</script>
+<style id="section-fit">
+@media(min-width:951px){
+html{scroll-padding-top:0}
+#atencia,#focus,#contact{padding:24px 0;scroll-margin-top:0}
+#atencia h2,#focus h2,#contact h2{font-size:clamp(26px,3vw,42px);margin:8px 0 12px}
+#atencia .atencia-copy p{margin-bottom:9px;line-height:1.45;font-size:14px}
+#atencia .atencia-grid{gap:32px}
+#atencia .atencia-logo-wrap{padding:14px}
+#atencia .atencia-logo-wrap img{max-height:52dvh;object-fit:contain}
+#atencia .architecture{margin-top:12px;padding:12px;font-size:12px}
+#focus .intro,#contact .intro{font-size:14px;line-height:1.45}
+#focus .focus-grid,#contact .contact-box{margin-top:16px;gap:12px}
+#focus .focus-card,#contact .contact-card{padding:15px}
+#focus .focus-card h3{margin-bottom:4px;font-size:16px}
+#focus .focus-card p{font-size:13px;line-height:1.4}
+#contact .contact-card input,#contact .contact-card textarea{padding:7px 10px;margin-bottom:8px}
+#contact .contact-card textarea{height:76px}
+#contact .contact-card label{margin-bottom:3px}
+#contact .official-info{margin-top:9px;line-height:1.4;font-size:13px}
+#contact .info-block{margin-top:8px}
+#contact .contact-card > p{margin:6px 0 10px!important;font-size:13px}
+#contact .contact-card > strong{font-size:16px}
+}
+</style>
+<script>
+(()=>{function frame(id,behavior){const section=document.getElementById(id);if(!section||!matchMedia('(min-width:951px)').matches)return;const header=document.querySelector('header');const fixed=header&&['fixed','sticky'].includes(getComputedStyle(header).position);const top=fixed?header.getBoundingClientRect().height:0;const available=innerHeight-top;const extra=Math.max(0,(available-section.getBoundingClientRect().height)/2);window.scrollTo({top:Math.max(0,scrollY+section.getBoundingClientRect().top-top-extra),behavior});}document.addEventListener('click',e=>{const a=e.target.closest('.hero-actions a[href], header a[href="#about"], header a[href="#pillars"], header a[href="#focus"]');if(!a||!['#atencia','#focus','#contact','#about','#pillars'].includes(a.hash)||!matchMedia('(min-width:951px)').matches)return;e.preventDefault();history.pushState(null,'',a.hash);frame(a.hash.slice(1),matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth');});})();
+</script>
+<style id="home-framing">
+@media(min-width:951px){
+header{position:relative}
+#home{box-sizing:border-box;min-height:calc(100dvh - var(--home-header-height,78px));padding:clamp(12px,2.5vh,28px) 0;scroll-margin:var(--home-header-height,78px)}
+#home h1{font-size:clamp(36px,min(5vw,8.5vh),76px);margin:12px 0 18px}
+#home .hero-copy{font-size:clamp(13px,2.2vh,18px);line-height:1.55}
+#home .hero-actions{margin-top:clamp(12px,3vh,28px);gap:10px}
+#home .hero-actions .btn{min-width:0;flex:1 1 0;padding:0 8px;min-height:40px;font-size:clamp(9px,.8vw,11px)}
+#home .logo-panel{min-height:0;padding:12px}
+#home .hero-logo-image{max-height:calc(100dvh - var(--home-header-height,78px) - 80px);object-fit:contain}
+#home .hero-grid{gap:clamp(20px,4vw,48px)}
+}
+</style>
+<style id="about-framing">
+@media(min-width:951px){
+#about{box-sizing:border-box;min-height:100dvh;display:flex;align-items:center;padding:clamp(18px,4vh,42px) 0;scroll-margin:0}
+#about h2{font-size:clamp(28px,min(4vw,7vh),58px);margin:10px 0 18px}
+#about .about-copy p{font-size:clamp(12px,2vh,16px);line-height:1.5;margin-bottom:clamp(8px,1.8vh,18px)}
+#about .about-card{padding:clamp(15px,3vh,30px)}
+#about .about-card li{font-size:clamp(12px,2vh,16px);padding:clamp(5px,1.4vh,14px) 0}
+}
+</style>
+<style id="pillars-framing">
+@media(min-width:951px){
+#pillars{box-sizing:border-box;min-height:100dvh;display:flex;align-items:center;padding:clamp(18px,4vh,42px) 0;scroll-margin:0}
+#pillars h2{font-size:clamp(28px,min(4vw,7vh),58px);margin:10px 0 16px}
+#pillars .intro{font-size:clamp(13px,2.2vh,17px);line-height:1.5}
+#pillars .cards{margin-top:clamp(16px,5vh,42px)}
+#pillars .card{min-height:0;padding:clamp(14px,3vh,25px)}
+#pillars .card h3{margin:clamp(8px,2vh,15px) 0 10px}
+#pillars .card p{line-height:1.45}
+}
+</style>
+<style id="focus-framing">
+@media(min-width:951px){
+#focus{box-sizing:border-box;min-height:100dvh;display:flex;align-items:center;padding:clamp(12px,2.5vh,30px) 0;scroll-margin:0}
+#focus .section-kicker{font-size:clamp(10px,1.6vh,12px);margin-bottom:8px}
+#focus h2{font-size:clamp(24px,min(3.2vw,5.8vh),44px);line-height:1.1;margin:8px 0 12px}
+#focus .intro{font-size:clamp(12px,2vh,15px);line-height:1.4;margin-bottom:0}
+#focus .focus-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1.5vh,14px);margin-top:clamp(12px,3vh,28px)}
+#focus .focus-card{min-height:0;padding:clamp(10px,2vh,20px)}
+#focus .focus-card h3{font-size:clamp(13px,2.2vh,17px);line-height:1.2;margin:0 0 6px}
+#focus .focus-card p{font-size:clamp(12px,1.9vh,14px);line-height:1.35;margin:0}
+}
+</style>
+<script>
+(()=>{const h=document.querySelector('header');const sync=()=>document.documentElement.style.setProperty('--home-header-height',h.getBoundingClientRect().height+'px');sync();new ResizeObserver(sync).observe(h);document.querySelector('header a[href="#home"]').addEventListener('click',e=>{if(!matchMedia('(min-width:951px)').matches)return;e.preventDefault();history.pushState(null,'','#home');window.scrollTo({top:0,behavior:'instant'});});})();
+</script>
+
+<style id="hero-wallpaper">
+#home{background-color:#041637;background-image:url('a10-hero-wallpaper.png');background-size:cover;background-position:center right;background-repeat:no-repeat}
+#home::after{display:none}
+#home .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(calc(100% - 48px),1280px);margin-inline:auto}
+@media(min-width:951px){#home .hero-grid>div:first-child{max-width:100%;padding-right:clamp(8px,1vw,20px)}#home h1{font-size:clamp(34px,min(4.5vw,8vh),72px);line-height:1.06}#home .hero-actions{flex-wrap:nowrap}}
+#home .hero-grid>div:first-child{position:relative;z-index:1}
+@media(max-width:950px){#home .hero-grid{width:calc(100% - 36px)}#home{background-size:100% auto;background-position:center bottom;padding-bottom:clamp(180px,55vw,480px)}#home .hero-grid{grid-template-columns:minmax(0,1fr)} }
+</style>
+<style id="hero-legibility-final">
+#home .hero-copy{font-size:clamp(15px,2.45vh,19px);line-height:1.65;color:#f1f7ff;text-shadow:0 1px 4px #041637}
+#home .hero-actions .btn{color:#06243d!important;font-weight:800;text-shadow:none}
+@media(max-width:950px){#home .hero-copy{font-size:16px;line-height:1.65}}
+</style>
+<style id="hero-wallpaper-transition">
+#home{border-bottom:0;background-image:linear-gradient(to bottom,transparent 65%,rgba(4,22,55,.65) 87%,#041637 100%),url('a10-hero-wallpaper.png');background-size:100% 100%,cover;background-position:center, right top;background-repeat:no-repeat}
+#about{border-top:0;background:linear-gradient(to bottom,#041637 0%,transparent 24%)}
+@media(max-width:950px){#home{background-size:100% 100%,100% auto;background-position:center,center bottom}}
+</style>
+<style id="hero-portrait-framing">
+@media(min-width:951px){#home{background-size:100% 100%,max(84%,calc((100dvh - var(--home-header-height,78px))*1.79)) auto;background-position:center,right 18px;}}
+</style>
+<style id="hero-composition-v3">
+@media(min-width:951px){#home{background-size:100% 100%,100% auto;background-position:center,right top;background-image:linear-gradient(to bottom,transparent 68%,#041637 100%),url('a10-hero-wallpaper.png')}#home .hero-grid{width:min(calc(100% - 64px),1440px);grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px}#home .hero-grid>div:first-child{padding-right:clamp(12px,3vw,48px)}#home h1{font-size:clamp(36px,min(4.8vw,8.5vh),74px)}.sound-dock{right:clamp(36px,4vw,72px);bottom:24px}}
+@media(max-width:950px){.sound-dock{right:24px;bottom:24px}}
+</style>
+<style id="hero-logo-clearance">
+@media(min-width:951px){#home{background-size:100% 100%,90% auto;background-position:center,right top;background-color:#041637;background-image:linear-gradient(to bottom,transparent 65%,#041637 100%),linear-gradient(to right,#041637 0%,transparent 24%),url('a10-hero-wallpaper.png');background-size:100% 100%,100% 100%,90% auto;background-position:center,center,right top}}
+</style>
+<style id="hero-copy-offset">
+@media(min-width:951px){#home .hero-grid>div:first-child{transform:translateX(clamp(39px,calc(2.8vw + 15px),59px))}}
+</style>
+<style id="atencia-full-bleed">
+#atencia .atencia-visual{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+#atencia .atencia-logo-wrap{padding:0;overflow:hidden;width:min(100%,calc(65dvh * 1320 / 1480));border-radius:22px;flex:none}
+#atencia .atencia-logo-wrap img{display:block;width:100%;height:auto;max-width:none;max-height:none;border-radius:0;margin:0}
+#atenciaExplore{position:static;min-height:38px;padding:0 24px;cursor:pointer}
+#atenciaExplore:hover,#atenciaExplore:focus-visible{filter:brightness(1.25);box-shadow:0 0 24px #23d8ff99;transform:translateY(-2px)}
+@media(max-width:950px){#atencia .atencia-logo-wrap{width:min(100%,480px)}}
+</style>
+<style id="atencia-wallpaper-layout">
+#atencia{box-sizing:border-box;border:0;background-color:#041637;background-image:linear-gradient(to bottom,#041637 0%,transparent 10%,transparent 85%,#041637 100%),url('atencia-wallpaper.png');background-repeat:no-repeat;background-position:center,left center;background-size:100% 100%,cover;min-height:100dvh;display:flex;align-items:center;padding:clamp(24px,4vh,48px) 0 80px;scroll-margin-top:0}
+#atencia .atencia-grid{width:min(calc(100% - 80px),1440px);grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,64px);align-items:center}
+#atencia .atencia-copy{padding-right:clamp(12px,3vw,48px)}
+#atencia .section-kicker{margin-bottom:10px}#atencia h2{margin:0 0 clamp(12px,2vh,22px);font-size:clamp(32px,3.5vw,52px)}
+#atencia .atencia-copy p{font-size:clamp(13px,1.8vh,16px);line-height:1.5;margin:0 0 clamp(9px,1.4vh,16px)}
+#atencia .architecture{margin:clamp(12px,2vh,22px) 0 14px;padding:12px;line-height:1.5}#atenciaExplore{margin-top:2px}
+@media(max-width:950px){#atencia{display:block;background-size:100% 100%,100% auto;background-position:center,top left;padding:0 0 80px}#atencia .atencia-grid{width:calc(100% - 36px);grid-template-columns:1fr;gap:16px}#atencia .atencia-visual{height:45vw}#atencia .atencia-copy{padding:0;background:#041637e8}#atencia .atencia-copy p{font-size:15px}}
+</style>
+<style id="atencia-final-composition">
+@media(min-width:951px){
+#atencia{background-size:100% 100%,100% auto;background-position:center,left center;min-height:100dvh;padding:clamp(24px,4vh,48px) 0 clamp(76px,10vh,104px);background-image:linear-gradient(to bottom,#041637 0%,transparent 8%,transparent 88%,#041637 100%),url('atencia-wallpaper.png')}
+#atencia .atencia-grid{width:min(calc(100% - 96px),1560px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,52px)}
+#atencia .atencia-copy{padding-right:clamp(16px,3vw,48px);min-width:0}
+#atencia .section-kicker{margin-bottom:clamp(8px,1.5vh,16px)}
+#atencia h2{margin-bottom:clamp(14px,2.4vh,26px)}
+#atencia .atencia-copy p{font-size:clamp(13px,1.8vh,16px);line-height:1.5;margin-bottom:clamp(10px,1.7vh,18px)}
+#atencia .architecture{margin-top:clamp(14px,2vh,24px);margin-bottom:18px}
+}
+@media(max-width:950px){#atencia .atencia-visual{height:49vw}#atencia{background-image:linear-gradient(to bottom,#041637 0%,transparent 5%,transparent 85%,#041637 100%),url('atencia-wallpaper.png')}}
+</style>
+<style id="atencia-wallpaper-clearance">
+@media(min-width:951px){#atencia{background-image:linear-gradient(to bottom,#041637 0%,transparent 8%,transparent 88%,#041637 100%),linear-gradient(to right,transparent 82%,#041637 99%),url('atencia-wallpaper.png');background-size:100% 100%,100% 100%,94% auto;background-position:center,center,left center}}
+</style>
+<style id="atencia-balanced-proportions">
+@media(min-width:951px){
+#atencia{background-size:100% 100%,100% 100%,91% auto}
+#atencia .atencia-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(32px,4vw,64px)}
+#atencia .atencia-copy{padding-right:clamp(8px,1.8vw,28px)}
+#atencia h2{font-size:clamp(32px,3.2vw,48px)}
+#atencia .architecture{overflow-wrap:anywhere}
+}
+</style>
+<style id="atencia-seamless-final">
+#atencia{background-color:transparent;background-image:none;position:relative;isolation:isolate;border:0}
+#atencia::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('atencia-wallpaper.png') left center / 90% auto no-repeat;mask-image:linear-gradient(to bottom,transparent,black 13%,black 84%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,black 13%,black 84%,transparent)}
+#novaverse{border-top:0}
+@media(min-width:951px){#atencia .atencia-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(32px,4vw,64px)}#atencia .atencia-copy{padding-right:clamp(8px,1.5vw,24px)} }
+@media(max-width:950px){#atencia::before{background-position:left top;background-size:100% auto;mask-image:linear-gradient(to bottom,transparent,black 3%,black 32%,transparent 48%);-webkit-mask-image:linear-gradient(to bottom,transparent,black 3%,black 32%,transparent 48%)}}
+</style>
+
+<style id="atencia-artwork-edge-mask">
+#atencia{background:transparent!important;border:0!important;position:relative;isolation:isolate}
+#atencia::before{content:"";position:absolute;inset:auto!important;left:0!important;top:50%!important;width:100%!important;height:auto!important;aspect-ratio:2340/941;transform:translateY(-50%);background:url('atencia-wallpaper.png?v=b2aa063') center / 100% 100% no-repeat!important;mask-image:linear-gradient(to bottom,transparent 0%,black 12%,black 86%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 12%,black 86%,transparent 100%)!important;pointer-events:none;z-index:-1}
+@media(max-width:950px){#atencia::before{top:0!important;transform:none}}
+</style>
+<nav id="sectionNavDock" aria-label="Navegación entre secciones">
+<button class="sound-btn" id="sectionHome" type="button">Inicio</button>
+<button class="sound-btn" id="sectionNext" type="button">Siguiente <span aria-hidden="true">↓</span></button>
+</nav>
+<style id="floating-section-navigation">
+#sectionNavDock{position:fixed;left:clamp(36px,4vw,72px);bottom:24px;z-index:1200;display:flex;gap:8px;align-items:center}
+#sectionNavDock button{min-width:76px;background:linear-gradient(90deg,#23d8ff,#1386ff);color:#00101d;border:1px solid #80caff;white-space:nowrap}
+#sectionNavDock button:hover,#sectionNavDock button:focus-visible{filter:brightness(1.23);box-shadow:0 0 24px #23d8ff99}
+#sectionNavDock button:disabled{opacity:.45;cursor:default;filter:none;transform:none}
+@media(max-width:950px){#sectionNavDock{left:24px}}
+@media(max-width:380px){#sectionNavDock{gap:5px}#sectionNavDock button{min-width:0;padding-inline:10px}}
+</style>
+<script id="floating-section-navigation-script">
+(()=>{const ids=['home','about','pillars','focus','atencia','novaverse','publications','founder','contact'];const sections=ids.map(id=>document.getElementById(id)).filter(Boolean);const next=document.getElementById('sectionNext');const home=document.getElementById('sectionHome');const behavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';let target=null;let timer;function current(){const y=innerHeight*.45;let i=0;sections.forEach((s,j)=>{if(s.getBoundingClientRect().top<=y)i=j});if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)i=sections.length-1;return i;}function sync(){next.disabled=(target===null?current():target)>=sections.length-1;}function go(i){target=i;clearTimeout(timer);const s=sections[i];history.pushState(null,'','#'+s.id);if(i===0)window.scrollTo({top:0,behavior:behavior()});else{const r=s.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-Math.max(0,(innerHeight-r.height)/2)),behavior:behavior()});}sync();timer=setTimeout(()=>{target=null;sync()},1000);}home.addEventListener('click',()=>go(0));next.addEventListener('click',()=>{const i=target===null?current():target;if(i<sections.length-1)go(i+1)});window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);window.addEventListener('hashchange',()=>{target=null;sync()});sync();})();
+</script>
+<style id="intro-video-feather">
+#introVideo{
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  mask-composite:intersect;
+}
+</style>
+<style id="compact-floating-controls">
+#sectionNavDock button,#ambientToggle{box-sizing:border-box!important;min-height:24px!important;height:24px!important;min-width:0!important;padding:0 8px!important;font-size:10px!important;line-height:1!important;background:rgba(18,52,82,.97)!important;color:#bceaff!important;border:1px solid #42789c!important;box-shadow:none!important;opacity:1;letter-spacing:.06em;text-shadow:none!important;filter:none!important}
+#sectionNavDock button:hover,#ambientToggle:hover,#sectionNavDock button:focus-visible,#ambientToggle:focus-visible{background: #24577b!important;color:white!important;box-shadow:0 0 12px #23d8ff66!important}
+#sectionNavDock button:disabled{opacity:.45}
+@media(pointer:coarse) and (max-width:700px){#sectionNavDock button,#ambientToggle{min-height:40px!important;height:40px!important}}
+</style>
+<style id="brand-division-alignment">
+.brand strong{white-space:nowrap;align-self:start}.brand{width:max-content}.brand-division{display:block;width:100%;max-width:100%;height:auto;overflow:visible;margin-top:4px;fill:var(--cyan);font-family:inherit;font-size:9px;font-weight:600}.brand{display:inline-grid;grid-template-columns:minmax(0,max-content)}.brand-division{width:0;min-width:100%}@media(max-width:700px){.brand{flex:0 1 auto;max-width:calc(100% - 76px)}.brand strong{font-size:clamp(9px,3vw,12px)}}
+</style>
+<style id="hero-left-feather-and-native-brand">
+.brand .brand-division{width:auto;min-width:0;max-width:none;font-size:8px;letter-spacing:0;line-height:1.35;font-weight:600;color:var(--cyan);white-space:nowrap;margin-top:3px;display:block}
+@media(min-width:951px){#home{background-image:linear-gradient(to bottom,transparent 65%,#041637 100%),linear-gradient(to right,#041637 0%,#041637 10%,rgba(4,22,55,.75) 14%,transparent 27%),url('a10-hero-wallpaper.png');background-size:100% 100%,100% 100%,90% auto;background-position:center,center,right top}}
+</style>
+<style id="hero-full-bleed-refinement">
+@media(min-width:951px){#home{background-image:linear-gradient(to bottom,transparent 70%,rgba(4,22,55,.28) 88%,#041637 100%),linear-gradient(to right,#041637 0%,rgba(4,22,55,.22) 7%,transparent 17%),url('a10-hero-wallpaper.png');background-size:100% 100%,100% 100%,max(100%,calc((100dvh - var(--home-header-height,78px))*1.776)) auto;background-position:center,center,right center}.sound-dock{bottom:16px}}
+</style>
+<style id="header-and-hero-button-refinement">
+@media(min-width:951px){
+#home{background-size:100% 100%,100% 100%,100% auto;background-position:center,center,right 24px}
+#home .hero-grid>div:first-child{top:-12px}
+header .brand strong{font-size:15px!important;line-height:1.2}
+header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-spacing:0;font-weight:600}
+#home .hero-actions{width:100%;justify-content:flex-start;gap:10px}
+#home .hero-actions a.btn.primary{flex:0 0 auto!important;width:clamp(100px,10vw,145px)!important;min-width:0!important;min-height:32px!important;height:32px!important;padding:0 8px!important;font-size:clamp(9px,.8vw,11px);box-sizing:border-box}
+}
+</style>
+<style id="pillars-wallpaper-only">
+#pillars{position:relative;isolation:isolate;background:transparent;border-bottom:0}
+#pillars::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('research-generic-wallpaper.png') center / cover no-repeat;mask-image:linear-gradient(to bottom,transparent,black 14%,black 70%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent,black 14%,black 70%,transparent 100%)}
+#focus{border-top:0}
+@media(min-width:951px){#home{background-position:center,center,right top}}
+</style>
+<style id="novaverse-viewport-framing">
+@media(min-width:951px){
+#novaverse{box-sizing:border-box;min-height:100dvh;display:flex;align-items:center;padding:18px 0 38px;scroll-margin:0}
+#novaverse .section-kicker{font-size:12px;margin:0 0 5px}
+#novaverse h2{font-size:clamp(26px,5vh,44px);line-height:1.05;margin:0 0 7px}
+#novaverse .intro{max-width:100%;font-size:clamp(13px,2vh,16px);line-height:1.35;margin:0}
+#novaverse .novaverse-banner{width:min(90%,calc(max(150px,100dvh - 195px) * 2312 / 1320))!important;margin:12px auto 0;border-radius:16px}
+#novaverse .novaverse-copy{margin-top:10px;gap:20px}
+#novaverse .novaverse-copy p{font-size:clamp(11px,1.6vh,14px);line-height:1.3;margin:0}
+}
+</style>
+<style id="nova-expanded-actions">
+#novaverseLightbox .nova-expanded-art{position:relative;display:flex;max-width:100%;width:max-content}
+#novaverseLightbox .nova-expanded-art img{display:block;width:auto;height:auto;max-width:100%;max-height:88vh}
+#novaverseLightbox .nova-expanded-action{position:absolute;bottom:16px;z-index:3;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;height:30px;box-sizing:border-box;border:1px solid #80caff;border-radius:24px;background:#071528ed;color:#fff;font:600 12px/1 Arial,sans-serif;letter-spacing:.06em;white-space:nowrap;text-decoration:none;cursor:pointer}
+#novaverseLightbox .nova-expanded-explore{left:16px}
+#novaverseLightbox .nova-expanded-buy{right:16px}
+#novaverseLightbox .nova-expanded-action:hover{box-shadow:0 0 14px #80caff}
+#novaverseLightbox .lightbox-close{z-index:4}
+@media(max-width:500px){#novaverseLightbox .nova-expanded-action{bottom:6px;font-size:10px;height:26px;padding:0 6px}#novaverseLightbox .nova-expanded-explore{left:6px}#novaverseLightbox .nova-expanded-buy{right:6px}}
+</style>
+<style id="post-novaverse-viewport-framing">
+#publications{position:relative;isolation:isolate;background:transparent;border-bottom:0}
+#publications::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('research-generic-wallpaper.png') center / cover no-repeat;mask-image:linear-gradient(to bottom,transparent,black 14%,black 70%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent,black 14%,black 70%,transparent 100%)}
+#publications .research-library-item{background:transparent}
+@media(min-width:951px){
+#publications,#founder,#contact{box-sizing:border-box;min-height:100dvh;display:flex;align-items:center;padding:18px 0 48px;scroll-margin:0}
+#publications .section-kicker,#founder .section-kicker,#contact .section-kicker{font-size:11px;margin:0 0 6px}
+#publications h2,#founder h2,#contact h2{font-size:clamp(25px,4.5vh,40px);line-height:1.1;margin:0 0 8px}
+#publications .wrap>p{font-size:clamp(12px,1.9vh,15px);line-height:1.35;margin:10px 0!important;max-width:100%!important}
+#publications .research-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vh,14px)}
+#publications .research-library-item{padding:clamp(10px,2vh,17px);border-radius:14px}
+#publications .research-library-item span{font-size:10px;line-height:1.2}
+#publications .research-library-item h3{font-size:clamp(14px,2.4vh,19px);line-height:1.2;margin:5px 0}
+#publications .research-library-item p{font-size:clamp(12px,1.9vh,15px);line-height:1.3}
+#founder .founder-grid{margin-top:12px;gap:24px;align-items:center}
+#founder .founder-photo img{width:100%;height:auto;max-height:48dvh;object-fit:contain}
+#founder .founder-copy h3{font-size:clamp(19px,3vh,28px);line-height:1.15;margin:0 0 6px}
+#founder .founder-copy p{font-size:clamp(12px,1.9vh,15px);line-height:1.35;margin:7px 0!important}
+#founder .founder-title{margin-bottom:8px}
+#contact .intro{font-size:13px;line-height:1.35;margin:0}
+#contact .contact-box{margin-top:12px;gap:12px}
+#contact .contact-card{padding:12px}
+#contact .official-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;overflow-wrap:anywhere}
+#contact .info-block{margin:0;padding-top:0!important}
+#contact .info-block:last-child{grid-column:1/-1}
+#contact .contact-card textarea{height:60px;min-height:60px}
+}
+</style>
+</body>
+</html>
