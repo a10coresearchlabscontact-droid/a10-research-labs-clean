@@ -1516,6 +1516,8 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
     <section id="publications" aria-labelledby="pub-title">
       <style>
         #publications .research-library-grid .research-library-item { background: rgba(6,17,30,.82); }
+        #publications .research-library-intro { max-width: 850px; margin: 14px 0 24px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+        #publications .research-library-intro p + p { margin-top: 10px; }
         #publications .publication-meta { margin-top: 12px; }
         #publications .publication-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         #publications .publication-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--cyan); border-radius: 8px; color: var(--cyan); font-size: .84rem; font-weight: 650; }
@@ -1532,7 +1534,10 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
       <div class="wrap">
         <div class="section-kicker">Research Library</div>
         <h2 id="pub-title">Selected research &amp; working papers.</h2>
-        <p style="color:var(--muted);max-width:850px;margin:20px 0 30px">Explore conceptual frameworks, working papers and proposed studies. These manuscripts have not undergone peer review.</p>
+        <div class="research-library-intro">
+          <p>A-10 C.O. Research Labs™ is the Science and Technology Division of A-10 C.O. Enterprises LLC. We study how people and intelligent systems can maintain context over time while protecting human agency and privacy. AtencIA™ (Atencio Intelligent Architecture) is the technology ecosystem where we prototype these ideas, with Nova as its onboarding guide. NovaVerse Saga™ is our literary work, where we explore related questions through fiction.</p>
+          <p>AtencIA™ is in prototyping. NOVA GENESIS™ has undergone preliminary tests on selected engineering components. Evaluating whether it can faithfully reconstruct contextual identity across platforms remains future work. LEGATUM™ proposes a consent-based approach to preserving and representing human legacy that still requires empirical validation. The manuscripts below have not undergone peer review.</p>
+        </div>
         <div class="research-library-grid">
         <article class="research-library-item">
           <span>Conceptual research proposal</span>
