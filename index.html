@@ -1645,7 +1645,6 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
           <p>His work explores the intersection of artificial intelligence, contextual systems, human–technology interaction, intelligent architecture, digital continuity and speculative technological futures.</p>
           <p>He leads the conceptual and technical development of AtencIA™ and the broader research agenda of A-10 C.O. Research Labs™.</p>
         </div>
-        <button type="button" class="founder-replay" hidden>Replay display</button>
       </div>
     </section>
 
@@ -2682,19 +2681,11 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
   #publications .research-library-scroll { max-height:54svh; }
   #publications .research-library-scroll .research-library-grid { grid-template-columns:minmax(0,1fr); }
 }
-#founder .founder-replay {
-  grid-column:1/-1; justify-self:center; margin-top:20px; color:#d9f1ff; background:#07182beb;
-  border:1px solid #73bcf5; border-radius:6px; padding:8px 13px; min-height:36px; cursor:pointer;
-}
-#founder .founder-replay[hidden] { display:none; }
-#founder .founder-replay:focus-visible { outline:2px solid #8fe4ff; outline-offset:4px; }
-@media (pointer:coarse) { #founder .founder-replay { min-height:44px; } }
 </style>
 <script>
 (() => {
   const founder = document.getElementById('founder');
   const toggle = document.getElementById('ambientToggle');
-  const replay = founder.querySelector('.founder-replay');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
   const clips = ['nav-hover.mp3', 'nav-click.mp3'];
@@ -2756,11 +2747,6 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
   });
   founder.addEventListener('animationend', event => {
     if (event.animationName === 'founder-panel-in') play(1);
-  });
-  replay.hidden = false;
-  replay.addEventListener('click', () => {
-    if (audioEnabled()) unlockAudio();
-    run();
   });
   toggle.addEventListener('click', unlockAudio);
   document.addEventListener('click', () => {
