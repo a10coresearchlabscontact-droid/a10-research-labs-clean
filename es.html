@@ -1074,9 +1074,9 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
 
       <button class="menu-toggle" type="button" aria-controls="siteNav" aria-expanded="false">Menú</button>
 <nav id="siteNav" aria-label="Navegación principal">
-        <a href="#about">El laboratorio</a>
+        <a href="#about">El Lab</a>
         <a href="#pillars">Pilares</a>
-        <a href="#focus">Áreas de trabajo</a>
+        <a href="#focus">Áreas<br>de trabajo</a>
         <a href="#atencia">AtencIA</a>
         <a href="#novaverse">NovaVerse</a>
         <a href="#publications">Publicaciones</a>
@@ -2723,6 +2723,33 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
   }, { rootMargin: '-16% 0px -16% 0px' }).observe(founder);
 })();
 </script>
+<style>
+@media (min-width:951px) {
+  header .nav { flex-wrap:nowrap; gap:clamp(8px,1vw,16px); }
+  header .brand { flex:0 1 auto; min-width:0; }
+  #siteNav { width:auto; flex:0 0 auto; flex-wrap:nowrap; gap:clamp(8px,1.05vw,20px); margin-inline-start:auto; }
+  #siteNav a { white-space:nowrap; line-height:1.15; text-align:center; font-size:clamp(10px,.77vw,11px); letter-spacing:.075em; }
+  header .language-menu summary { min-height:34px; padding:0 8px; gap:4px; font-size:11px; }
+}
+#home .hero-actions { flex-wrap:wrap; gap:8px; }
+#home .hero-actions a.btn.primary {
+  display:inline-flex; align-items:center; justify-content:center; width:auto!important;
+  min-height:42px!important; height:auto!important; padding:8px 13px!important;
+  text-align:center; line-height:1.25; font-size:clamp(10px,.85vw,12px);
+}
+@media (pointer:coarse) {
+  #home .hero-actions a.btn.primary { min-height:44px!important; }
+}
+#publications .research-library-intro,
+#publications .research-library-item p { font-size:clamp(11px,1.7vh,13px); line-height:1.4; }
+#publications .research-library-item h3 { font-size:clamp(12px,1.95vh,15px); line-height:1.25; }
+#publications .research-library-item .publication-meta { font-size:clamp(10px,1.5vh,12px); }
+@media (max-width:700px) {
+  #publications .research-library-intro,
+  #publications .research-library-item p { font-size:12px; }
+  #publications .research-library-item h3 { font-size:13px; }
+}
+</style>
 </body>
 </html>
 
