@@ -1523,9 +1523,16 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
         #publications .publication-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--cyan); border-radius: 8px; color: var(--cyan); font-size: .84rem; font-weight: 650; }
         #publications .publication-actions a:hover { background: rgba(82,216,255,.12); }
         #publications a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-        #publications .academic-access { margin-top: 24px; padding: 18px; border: 1px solid rgba(112,199,240,.35); border-radius: 14px; background: rgba(6,17,30,.88); }
-        #publications .academic-access h3 { margin: 0 0 8px; font-size: 1.05rem; }
-        #publications .academic-access p { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: 8px 0; }
+        #publications .research-library-window { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+        #publications .research-library-scroll {
+          flex: 1 1 0; min-height: 8rem; overflow-y: scroll; overscroll-behavior-y: contain;
+          scrollbar-gutter: stable; scrollbar-color: #76b7ed rgba(6,17,30,.5);
+          padding: 4px 10px 4px 4px; border: 1px solid rgba(112,199,240,.35); border-radius: 12px;
+        }
+        #publications .research-library-scroll:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+        #publications .academic-access { flex: none; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(112,199,240,.35); color: var(--muted); font-size: .75rem; line-height: 1.4; }
+        #publications .academic-access h3 { font-size: inherit; color: inherit; margin: 0 0 2px; }
+        #publications .academic-access p { display: inline; margin: 0; }
         #publications .academic-access a { color: var(--cyan); text-decoration: underline; }
         @media(max-width: 680px) {
           #publications .research-library-grid { grid-template-columns: minmax(0,1fr); }
@@ -1538,75 +1545,79 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
           <p>A-10 C.O. Research Labs™ is the Science and Technology Division of A-10 C.O. Enterprises LLC. We study how people and intelligent systems can maintain context over time while protecting human agency and privacy. AtencIA™ (Atencio Intelligent Architecture) is the technology ecosystem where we prototype these ideas, with Nova as its onboarding guide. NovaVerse Saga™ is our literary work, where we explore related questions through fiction.</p>
           <p>AtencIA™ is in prototyping. NOVA GENESIS™ has undergone preliminary tests on selected engineering components. Evaluating whether it can faithfully reconstruct contextual identity across platforms remains future work. LEGATUM™ proposes a consent-based approach to preserving and representing human legacy that still requires empirical validation. The manuscripts below have not undergone peer review.</p>
         </div>
-        <div class="research-library-grid">
-        <article class="research-library-item">
-          <span>Conceptual research proposal</span>
-          <h3>AtencIA Invite™ — From Content Consumption to Contextual Presence</h3>
-          <p>Explores how licensed, permission-based digital representations could support contextual experiences and a proposed Continuity Economy.</p>
-          <p class="publication-meta">Original <time datetime="2026-10">2026-10</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v2.0</p>
-          <div class="publication-actions">
-            <a href="publications/atencia-invite.pdf" target="_blank" rel="noopener" aria-label="Read paper — AtencIA Invite™">Read Paper</a>
-            <a href="publications/atencia-invite.pdf" download aria-label="Download PDF — AtencIA Invite™">Download PDF</a>
+        <div class="research-library-window">
+          <div class="research-library-scroll" role="region" aria-labelledby="pub-title" tabindex="0">
+            <div class="research-library-grid">
+              <article class="research-library-item">
+                <span>Conceptual research proposal</span>
+                <h3>AtencIA Invite™ — From Content Consumption to Contextual Presence</h3>
+                <p>Explores how licensed, permission-based digital representations could support contextual experiences and a proposed Continuity Economy.</p>
+                <p class="publication-meta">Original <time datetime="2026-10">2026-10</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v2.0</p>
+                <div class="publication-actions">
+                  <a href="publications/atencia-invite.pdf" target="_blank" rel="noopener" aria-label="Read paper — AtencIA Invite™">Read Paper</a>
+                  <a href="publications/atencia-invite.pdf" download aria-label="Download PDF — AtencIA Invite™">Download PDF</a>
+                </div>
+              </article>
+              <article class="research-library-item">
+                <span>Conceptual memory framework</span>
+                <h3>Beyond Storage — Neuro-Logical Memory Processing (NLMP) as a Foundation for Contextual Continuity Systems</h3>
+                <p>Proposes semantic compression, logical integration and consequence-based memory as foundations for contextual continuity.</p>
+                <p class="publication-meta">Original <time datetime="2026-06-22">2026-06-22</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+                <div class="publication-actions">
+                  <a href="publications/beyond-storage-nlmp.pdf" target="_blank" rel="noopener" aria-label="Read paper — Beyond Storage">Read Paper</a>
+                  <a href="publications/beyond-storage-nlmp.pdf" download aria-label="Download PDF — Beyond Storage">Download PDF</a>
+                </div>
+              </article>
+              <article class="research-library-item">
+                <span>Conceptual research agenda</span>
+                <h3>Beyond Intelligence — Why the Future of AI May Be Measured by the Relationships It Helps Preserve</h3>
+                <p>Examines how persistent memory and long-term human–AI relationships might affect wellbeing, motivation and identity.</p>
+                <p class="publication-meta">Original <time datetime="2026-07-09">2026-07-09</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+                <div class="publication-actions">
+                  <a href="publications/beyond-intelligence.pdf" target="_blank" rel="noopener" aria-label="Read paper — Beyond Intelligence">Read Paper</a>
+                  <a href="publications/beyond-intelligence.pdf" download aria-label="Download PDF — Beyond Intelligence">Download PDF</a>
+                </div>
+              </article>
+              <article class="research-library-item">
+                <span>Conceptual framework for digital legacy</span>
+                <h3>LEGATUM™ and Homo Nexus — A Framework for Bounded Digital Cognitive Continuity in Human–NTLC Symbiosis</h3>
+                <p>Proposes a consent-based framework for preserving and representing selected cognitive, behavioral and relational patterns.</p>
+                <p class="publication-meta">Original <time datetime="2026-03-23">2026-03-23</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+                <div class="publication-actions">
+                  <a href="publications/legatum-homo-nexus.pdf" target="_blank" rel="noopener" aria-label="Read paper — LEGATUM™ and Homo Nexus">Read Paper</a>
+                  <a href="publications/legatum-homo-nexus.pdf" download aria-label="Download PDF — LEGATUM™ and Homo Nexus">Download PDF</a>
+                </div>
+              </article>
+              <article class="research-library-item">
+                <span>Proposed experimental architecture</span>
+                <h3>NOVA GENESIS™ as an Experimental Precursor to LEGATUM™ — A Source-Agnostic Architecture for Contextual Identity Reconstruction</h3>
+                <p>Proposes a provider-independent architecture and fidelity evaluation for contextual identity reconstruction and authorized human legacy.</p>
+                <p class="publication-meta">Original <time datetime="2026-11-28">2026-11-28</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+                <div class="publication-actions">
+                  <a href="publications/nova-genesis-legatum.pdf" target="_blank" rel="noopener" aria-label="Read paper — NOVA GENESIS™ as an Experimental Precursor to LEGATUM™">Read Paper</a>
+                  <a href="publications/nova-genesis-legatum.pdf" download aria-label="Download PDF — NOVA GENESIS™ as an Experimental Precursor to LEGATUM™">Download PDF</a>
+                </div>
+              </article>
+              <article class="research-library-item">
+                <span>Exploratory working paper</span>
+                <h3>HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution</h3>
+                <p>Introduces a non-linear model of technology acceptance and proposes a longitudinal study of voluntary use, learning and wellbeing.</p>
+                <p class="publication-meta">Original <time datetime="2026-11-27">2026-11-27</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
+                <div class="publication-actions">
+                  <a href="publications/homonexus.pdf" target="_blank" rel="noopener" aria-label="Read paper — HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution">Read Paper</a>
+                  <a href="publications/homonexus.pdf" download aria-label="Download PDF — HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution">Download PDF</a>
+                </div>
+              </article>
+            </div>
           </div>
-        </article>
-        <article class="research-library-item">
-          <span>Conceptual memory framework</span>
-          <h3>Beyond Storage — Neuro-Logical Memory Processing (NLMP) as a Foundation for Contextual Continuity Systems</h3>
-          <p>Proposes semantic compression, logical integration and consequence-based memory as foundations for contextual continuity.</p>
-          <p class="publication-meta">Original <time datetime="2026-06-22">2026-06-22</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
-          <div class="publication-actions">
-            <a href="publications/beyond-storage-nlmp.pdf" target="_blank" rel="noopener" aria-label="Read paper — Beyond Storage">Read Paper</a>
-            <a href="publications/beyond-storage-nlmp.pdf" download aria-label="Download PDF — Beyond Storage">Download PDF</a>
-          </div>
-        </article>
-        <article class="research-library-item">
-          <span>Conceptual research agenda</span>
-          <h3>Beyond Intelligence — Why the Future of AI May Be Measured by the Relationships It Helps Preserve</h3>
-          <p>Examines how persistent memory and long-term human–AI relationships might affect wellbeing, motivation and identity.</p>
-          <p class="publication-meta">Original <time datetime="2026-07-09">2026-07-09</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
-          <div class="publication-actions">
-            <a href="publications/beyond-intelligence.pdf" target="_blank" rel="noopener" aria-label="Read paper — Beyond Intelligence">Read Paper</a>
-            <a href="publications/beyond-intelligence.pdf" download aria-label="Download PDF — Beyond Intelligence">Download PDF</a>
-          </div>
-        </article>
-        <article class="research-library-item">
-          <span>Conceptual framework for digital legacy</span>
-          <h3>LEGATUM™ and Homo Nexus — A Framework for Bounded Digital Cognitive Continuity in Human–NTLC Symbiosis</h3>
-          <p>Proposes a consent-based framework for preserving and representing selected cognitive, behavioral and relational patterns.</p>
-          <p class="publication-meta">Original <time datetime="2026-03-23">2026-03-23</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
-          <div class="publication-actions">
-            <a href="publications/legatum-homo-nexus.pdf" target="_blank" rel="noopener" aria-label="Read paper — LEGATUM™ and Homo Nexus">Read Paper</a>
-            <a href="publications/legatum-homo-nexus.pdf" download aria-label="Download PDF — LEGATUM™ and Homo Nexus">Download PDF</a>
-          </div>
-        </article>
-        <article class="research-library-item">
-          <span>Proposed experimental architecture</span>
-          <h3>NOVA GENESIS™ as an Experimental Precursor to LEGATUM™ — A Source-Agnostic Architecture for Contextual Identity Reconstruction</h3>
-          <p>Proposes a provider-independent architecture and fidelity evaluation for contextual identity reconstruction and authorized human legacy.</p>
-          <p class="publication-meta">Original <time datetime="2026-11-28">2026-11-28</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
-          <div class="publication-actions">
-            <a href="publications/nova-genesis-legatum.pdf" target="_blank" rel="noopener" aria-label="Read paper — NOVA GENESIS™ as an Experimental Precursor to LEGATUM™">Read Paper</a>
-            <a href="publications/nova-genesis-legatum.pdf" download aria-label="Download PDF — NOVA GENESIS™ as an Experimental Precursor to LEGATUM™">Download PDF</a>
-          </div>
-        </article>
-        <article class="research-library-item">
-          <span>Exploratory working paper</span>
-          <h3>HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution</h3>
-          <p>Introduces a non-linear model of technology acceptance and proposes a longitudinal study of voluntary use, learning and wellbeing.</p>
-          <p class="publication-meta">Original <time datetime="2026-11-27">2026-11-27</time> · Revised <time datetime="2026-11-30">2026-11-30</time> · v1.0</p>
-          <div class="publication-actions">
-            <a href="publications/homonexus.pdf" target="_blank" rel="noopener" aria-label="Read paper — HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution">Read Paper</a>
-            <a href="publications/homonexus.pdf" download aria-label="Download PDF — HomoNexus™: From Generational AI Resistance to Human–AI Co-Evolution">Download PDF</a>
-          </div>
-        </article>
+          <aside class="academic-access" aria-labelledby="academic-access-title">
+            <h3 id="academic-access-title">Academic Access &amp; Intellectual Property Notice</h3>
+            <p>The research papers available in this library are provided in protected, read-only PDF format for academic consultation and personal study.</p>
+            <p>© 2026 Dr. William J. Atencio González — A-10 C.O. Research Labs™ | Science and Technology Division of A-10 C.O. Enterprises LLC. All rights reserved.</p>
+            <p>Unauthorized modification, reproduction, redistribution, commercial exploitation, or derivative use is prohibited, except as permitted by applicable law. Academic citation with proper attribution is encouraged.</p>
+            <p>For academic inquiries, additional manuscript access, research collaboration, licensing, or permissions, please <a href="mailto:a10c.o.researchlabs.contact@gmail.com">contact our Research Office</a>.</p>
+          </aside>
         </div>
-        <aside class="academic-access" aria-labelledby="academic-access-title">
-          <h3 id="academic-access-title">Academic Access &amp; Intellectual Property Notice</h3>
-          <p>The research papers available in this library are provided in protected, read-only PDF format for academic consultation and personal study.</p>
-          <p>© 2026 Dr. William J. Atencio González — A-10 C.O. Research Labs™ | Science and Technology Division of A-10 C.O. Enterprises LLC. All rights reserved.</p>
-          <p>Unauthorized modification, reproduction, redistribution, commercial exploitation, or derivative use is prohibited, except as permitted by applicable law. Academic citation with proper attribution is encouraged.</p>
-          <p>For academic inquiries, additional manuscript access, research collaboration, licensing, or permissions, please <a href="mailto:a10c.o.researchlabs.contact@gmail.com">contact our Research Office</a>.</p>
-        </aside>
       </div>
     </section>
     <!-- FOUNDER -->
@@ -2650,7 +2661,10 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #publications,#founder,#contact{box-sizing:border-box;min-height:100dvh;display:flex;align-items:center;padding:18px 0 48px;scroll-margin:0}
 #publications .section-kicker,#founder .section-kicker,#contact .section-kicker{font-size:11px;margin:0 0 6px}
 #publications h2,#founder h2,#contact h2{font-size:clamp(25px,4.5vh,40px);line-height:1.1;margin:0 0 8px}
-#publications .wrap>p{font-size:clamp(12px,1.9vh,15px);line-height:1.35;margin:10px 0!important;max-width:100%!important}
+#publications{align-items:stretch;padding-top:clamp(24px,5dvh,48px)}
+#publications > .wrap{display:flex;flex-direction:column;min-height:calc(100dvh - clamp(24px,5dvh,48px) - 48px)}
+#publications .research-library-intro{font-size:clamp(.8125rem,1.9dvh,.95rem);line-height:1.45;margin:8px 0 14px}
+@media(max-width:700px){#publications .research-library-scroll .research-library-grid{grid-template-columns:minmax(0,1fr)}}
 #publications .research-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vh,14px)}
 #publications .research-library-item{padding:clamp(10px,2vh,17px);border-radius:14px}
 #publications .research-library-item span{font-size:10px;line-height:1.2}
