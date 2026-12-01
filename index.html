@@ -2650,13 +2650,13 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #founder .founder-links > a:last-child { color:var(--cyan); text-decoration:underline; text-underline-offset:3px; }
 #founder .founder-links .btn, #founder .founder-links .orcid { max-width:100%; white-space:normal; }
 @media (prefers-reduced-motion:no-preference) {
-  #founder.is-deploying .founder-panel { animation:founder-panel-in 360ms ease-out both; }
-  #founder.is-deploying .founder-panel::after { animation:founder-trace-in 500ms cubic-bezier(.2,.75,.3,1) both; }
-  #founder.is-deploying .founder-identity { animation-delay:300ms; }
-  #founder.is-deploying .founder-research { animation-delay:590ms; }
+  #founder .founder-identity { --founder-trace-delay:120ms; --founder-panel-delay:640ms; }
+  #founder .founder-research { --founder-trace-delay:1330ms; --founder-panel-delay:1850ms; }
+  #founder.is-deploying .founder-panel { animation:founder-panel-in 570ms ease-out var(--founder-panel-delay) both; }
+  #founder.is-deploying .founder-panel::after { animation:founder-trace-in 520ms cubic-bezier(.2,.75,.3,1) var(--founder-trace-delay) both; }
 }
 @keyframes founder-trace-in { from { transform:scaleX(0); } to { transform:scaleX(1); } }
-@keyframes founder-panel-in { from { opacity:.12; } to { opacity:1; } }
+@keyframes founder-panel-in { from { opacity:.32; } to { opacity:1; } }
 @media (max-width:900px), (max-aspect-ratio:6/5) {
   #founder { display:block; padding:0 0 80px; }
   #founder::before { display:none; }
@@ -2678,56 +2678,35 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 (() => {
   const founder = document.getElementById('founder');
   const toggle = document.getElementById('ambientToggle');
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  let context;
-  let visible = false;
-  let tones = [];
+  const drawSound = new Audio('nav-hover.mp3');
+  const confirmSound = new Audio('nav-click.mp3');
+  drawSound.volume = .32;
+  confirmSound.volume = .32;
 
-  function armAudio() {
-    if (!Audio) return;
-    context ||= new Audio();
-    if (context.state !== 'running') context.resume().catch(() => {});
+  function play(sound) {
+    if (document.hidden || toggle.getAttribute('aria-pressed') !== 'true') return;
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
   }
 
-  function stopTones() {
-    tones.forEach(clearTimeout);
-    tones = [];
+  function stopAudio() {
+    drawSound.pause();
+    confirmSound.pause();
   }
 
-  function playPulse(frequency) {
-    if (!visible || document.hidden || context?.state !== 'running' ||
-        toggle.getAttribute('aria-pressed') !== 'true') return;
-    const now = context.currentTime;
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(frequency, now);
-    oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.24, now + .08);
-    gain.gain.setValueAtTime(.001, now);
-    gain.gain.exponentialRampToValueAtTime(.075, now + .018);
-    gain.gain.exponentialRampToValueAtTime(.001, now + .16);
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-    oscillator.start(now);
-    oscillator.stop(now + .17);
-  }
-
-  function playSequence() {
-    stopTones();
-    tones = [setTimeout(() => playPulse(510), 300), setTimeout(() => playPulse(760), 590)];
-  }
-
-  toggle.addEventListener('click', () => {
-    armAudio();
-    if (visible) playSequence();
+  founder.addEventListener('animationstart', event => {
+    if (event.animationName === 'founder-trace-in') play(drawSound);
   });
+  founder.addEventListener('animationend', event => {
+    if (event.animationName === 'founder-panel-in') play(confirmSound);
+  });
+  new MutationObserver(() => {
+    if (toggle.getAttribute('aria-pressed') !== 'true') stopAudio();
+  }).observe(toggle, { attributes: true, attributeFilter: ['aria-pressed'] });
   if (!('IntersectionObserver' in window)) return;
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting === visible) return;
-    visible = entry.isIntersecting;
-    founder.classList.toggle('is-deploying', visible);
-    if (visible && toggle.getAttribute('aria-pressed') === 'true') playSequence();
-    else stopTones();
+    founder.classList.toggle('is-deploying', entry.isIntersecting);
+    if (!entry.isIntersecting) stopAudio();
   }, { rootMargin: '-28% 0px -28% 0px' }).observe(founder);
 })();
 </script>
