@@ -1645,6 +1645,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
           <p>His work explores the intersection of artificial intelligence, contextual systems, human–technology interaction, intelligent architecture, digital continuity and speculative technological futures.</p>
           <p>He leads the conceptual and technical development of AtencIA™ and the broader research agenda of A-10 C.O. Research Labs™.</p>
         </div>
+        <button type="button" class="founder-replay" hidden>Replay display</button>
       </div>
     </section>
 
@@ -2623,7 +2624,15 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #publications .research-library-item{padding:clamp(9px,1.5dvh,13px);border-radius:14px}
 #publications .research-library-item span{font-size:10px;line-height:1.2}
 #publications .research-library-item h3{margin:5px 0}
-#founder { position:relative; isolation:isolate; overflow:hidden; background:#061322; padding:40px 0 76px; }
+#contact .intro{font-size:13px;line-height:1.35;margin:0}
+#contact .contact-box{margin-top:12px;gap:12px}
+#contact .contact-card{padding:12px}
+#contact .official-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;overflow-wrap:anywhere}
+#contact .info-block{margin:0;padding-top:0!important}
+#contact .info-block:last-child{grid-column:1/-1}
+#contact .contact-card textarea{height:60px;min-height:60px}
+}
+#founder { position:relative; isolation:isolate; overflow:hidden; background:#061322; min-height:100svh; display:flex; align-items:center; padding:40px 0 76px; }
 #founder .founder-observatory { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:-2; }
 #founder::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#020b19be,transparent 37% 63%,#020b19be); pointer-events:none; }
 #founder .founder-console { display:grid; grid-template-columns:minmax(0,1fr) 34% minmax(0,1fr); align-items:center; }
@@ -2650,64 +2659,135 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #founder .founder-links > a:last-child { color:var(--cyan); text-decoration:underline; text-underline-offset:3px; }
 #founder .founder-links .btn, #founder .founder-links .orcid { max-width:100%; white-space:normal; }
 @media (prefers-reduced-motion:no-preference) {
-  #founder .founder-identity { --founder-trace-delay:120ms; --founder-panel-delay:640ms; }
-  #founder .founder-research { --founder-trace-delay:1330ms; --founder-panel-delay:1850ms; }
-  #founder.is-deploying .founder-panel { animation:founder-panel-in 570ms ease-out var(--founder-panel-delay) both; }
+  #founder .founder-identity { --founder-trace-delay:120ms; --founder-panel-delay:620ms; }
+  #founder .founder-research { --founder-trace-delay:1510ms; --founder-panel-delay:2010ms; }
+  #founder.is-deploying .founder-panel { animation:founder-panel-in 760ms ease-out var(--founder-panel-delay) both; }
   #founder.is-deploying .founder-panel::after { animation:founder-trace-in 520ms cubic-bezier(.2,.75,.3,1) var(--founder-trace-delay) both; }
 }
 @keyframes founder-trace-in { from { transform:scaleX(0); } to { transform:scaleX(1); } }
-@keyframes founder-panel-in { from { opacity:.32; } to { opacity:1; } }
-@media (max-width:900px), (max-aspect-ratio:6/5) {
+@keyframes founder-panel-in { from { opacity:.06; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:950px), (max-aspect-ratio:6/5) {
   #founder { display:block; padding:0 0 80px; }
   #founder::before { display:none; }
-  #founder .founder-observatory { position:relative; display:block; height:clamp(210px,61vw,420px); }
-  #founder .founder-console { grid-template-columns:1fr; gap:14px; margin-top:-10px; }
+  #founder .founder-observatory { position:relative; display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+  #founder .founder-console { grid-template-columns:1fr; gap:14px; margin:16px auto 0; }
   #founder .founder-research { grid-column:auto; }
   #founder .founder-panel::after { width:20px; top:-1px; left:16px; right:auto; }
 }
-#contact .intro{font-size:13px;line-height:1.35;margin:0}
-#contact .contact-box{margin-top:12px;gap:12px}
-#contact .contact-card{padding:12px}
-#contact .official-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;overflow-wrap:anywhere}
-#contact .info-block{margin:0;padding-top:0!important}
-#contact .info-block:last-child{grid-column:1/-1}
-#contact .contact-card textarea{height:60px;min-height:60px}
+@media (max-width:950px) {
+  #founder .founder-console { width:min(680px,calc(100% - 32px)); }
+  #founder .founder-panel { padding:18px; }
+  #founder .founder-panel p { font-size:15px; }
+  #founder .founder-links > a { overflow-wrap:anywhere; }
+  #publications .research-library-scroll { max-height:54svh; }
+  #publications .research-library-scroll .research-library-grid { grid-template-columns:minmax(0,1fr); }
 }
+#founder .founder-replay {
+  grid-column:1/-1; justify-self:center; margin-top:20px; color:#d9f1ff; background:#07182beb;
+  border:1px solid #73bcf5; border-radius:6px; padding:8px 13px; min-height:36px; cursor:pointer;
+}
+#founder .founder-replay[hidden] { display:none; }
+#founder .founder-replay:focus-visible { outline:2px solid #8fe4ff; outline-offset:4px; }
+@media (pointer:coarse) { #founder .founder-replay { min-height:44px; } }
 </style>
 <script>
 (() => {
   const founder = document.getElementById('founder');
   const toggle = document.getElementById('ambientToggle');
-  const drawSound = new Audio('nav-hover.mp3');
-  const confirmSound = new Audio('nav-click.mp3');
-  drawSound.volume = .32;
-  confirmSound.volume = .32;
+  const replay = founder.querySelector('.founder-replay');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const clips = ['nav-hover.mp3', 'nav-click.mp3'];
+  const playing = new Set();
+  let context;
+  let samples;
+  let visible = false;
 
-  function play(sound) {
-    if (document.hidden || toggle.getAttribute('aria-pressed') !== 'true') return;
-    sound.currentTime = 0;
-    sound.play().catch(() => {});
+  function audioEnabled() {
+    return toggle.getAttribute('aria-pressed') === 'true';
+  }
+
+  function unlockAudio() {
+    if (!AudioEngine) return;
+    context ||= new AudioEngine();
+    context.resume().catch(() => {});
+    samples ||= Promise.all(clips.map(async clip => {
+      const response = await fetch(clip);
+      if (!response.ok) throw new Error('Founder display audio unavailable');
+      return context.decodeAudioData(await response.arrayBuffer());
+    })).catch(() => { samples = undefined; });
   }
 
   function stopAudio() {
-    drawSound.pause();
-    confirmSound.pause();
+    playing.forEach(source => source.stop());
+    playing.clear();
+  }
+
+  function play(index) {
+    if (!samples || !visible || document.hidden || !audioEnabled()) return;
+    const startedAt = performance.now();
+    samples.then(buffers => {
+      if (!buffers || performance.now() - startedAt > 320 || !visible ||
+          document.hidden || !audioEnabled() || context.state !== 'running') return;
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      source.buffer = buffers[index];
+      gain.gain.value = .55;
+      source.connect(gain).connect(context.destination);
+      source.onended = () => playing.delete(source);
+      playing.add(source);
+      source.start();
+    });
+  }
+
+  function run() {
+    stopAudio();
+    founder.classList.remove('is-deploying');
+    if (reducedMotion.matches) {
+      play(1);
+      return;
+    }
+    void founder.offsetWidth;
+    founder.classList.add('is-deploying');
   }
 
   founder.addEventListener('animationstart', event => {
-    if (event.animationName === 'founder-trace-in') play(drawSound);
+    if (event.animationName === 'founder-trace-in') play(0);
   });
   founder.addEventListener('animationend', event => {
-    if (event.animationName === 'founder-panel-in') play(confirmSound);
+    if (event.animationName === 'founder-panel-in') play(1);
   });
+  replay.hidden = false;
+  replay.addEventListener('click', () => {
+    if (audioEnabled()) unlockAudio();
+    run();
+  });
+  toggle.addEventListener('click', unlockAudio);
+  document.addEventListener('click', () => {
+    if (audioEnabled() && context?.state !== 'running') unlockAudio();
+  }, true);
+  let lastAudioEnabled = audioEnabled();
   new MutationObserver(() => {
-    if (toggle.getAttribute('aria-pressed') !== 'true') stopAudio();
+    const enabled = audioEnabled();
+    if (enabled === lastAudioEnabled) return;
+    lastAudioEnabled = enabled;
+    if (!enabled) stopAudio();
+    else if (visible) run();
   }).observe(toggle, { attributes: true, attributeFilter: ['aria-pressed'] });
-  if (!('IntersectionObserver' in window)) return;
+
+  if (!('IntersectionObserver' in window)) {
+    visible = true;
+    return;
+  }
   new IntersectionObserver(([entry]) => {
-    founder.classList.toggle('is-deploying', entry.isIntersecting);
-    if (!entry.isIntersecting) stopAudio();
-  }, { rootMargin: '-28% 0px -28% 0px' }).observe(founder);
+    if (entry.isIntersecting === visible) return;
+    visible = entry.isIntersecting;
+    if (visible && !reducedMotion.matches) run();
+    else {
+      founder.classList.remove('is-deploying');
+      stopAudio();
+    }
+  }, { rootMargin: '-16% 0px -16% 0px' }).observe(founder);
 })();
 </script>
 </body>
