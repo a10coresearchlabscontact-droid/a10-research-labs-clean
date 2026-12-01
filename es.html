@@ -1458,7 +1458,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
             <span style="position:absolute;bottom:16px;left:16px;z-index:3;box-sizing:border-box;width:142px;height:30px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 8px;font:600 12px/1 Arial,sans-serif;border:1px solid #80caff;border-radius:24px;background:#071528ed;color:#fff;letter-spacing:.06em;cursor:pointer;margin:0">Explorar ↗</span>
 
           </button>
-          <button type="button" id="buyEdition" style="position:absolute;bottom:16px;right:16px;z-index:3;box-sizing:border-box;width:142px;height:30px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 8px;font:600 12px/1 Arial,sans-serif;border:1px solid #80caff;border-radius:24px;background:#071528ed;color:#fff;letter-spacing:.06em;cursor:pointer;margin:0" aria-haspopup="dialog">Comprar en Amazon ↗</button>
+          <button type="button" id="buyEdition" style="position:absolute;bottom:16px;right:16px;z-index:3;box-sizing:border-box;width:max-content;min-width:160px;height:30px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 12px;font:600 12px/1 Arial,sans-serif;border:1px solid #80caff;border-radius:24px;background:#071528ed;color:#fff;letter-spacing:.06em;cursor:pointer;margin:0" aria-haspopup="dialog">Comprar en Amazon ↗</button>
 
         </div>
 
@@ -2312,7 +2312,13 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
 #editionDialog .edition-choice small {display:block;color:#a6c5dd;font-size:11px;font-weight:400;margin-top:3px;}
 #editionDialog .edition-choice:hover,#editionDialog .edition-choice:focus-visible,#editionDialog .edition-close:hover {border-color:#80caff;box-shadow:0 0 14px #23aaff55;background:#173f62;}
 </style>
-<style>#buyEdition:hover{box-shadow:0 0 14px #80caff}</style>
+<style>
+#buyEdition:hover{box-shadow:0 0 14px #80caff}
+@media(max-width:500px){
+  #buyEdition{right:6px!important;bottom:6px!important;min-width:0!important;padding-inline:8px!important;font-size:10px!important}
+  #novaverseZoomTrigger span{left:6px!important;bottom:6px!important;width:auto!important;padding-inline:8px!important;font-size:10px!important}
+}
+</style>
 <script>['buyEdition','buyEditionExpanded'].forEach(id=>document.getElementById(id).addEventListener('click',()=>document.getElementById('editionDialog').showModal()));</script>
 <style id="section-fit">
 @media(min-width:951px){
