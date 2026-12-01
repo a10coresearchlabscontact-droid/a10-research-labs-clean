@@ -1625,79 +1625,27 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
     </section>
     <!-- FOUNDER -->
 
-    <section id="founder">
-
-      <div class="wrap">
-
-        <div class="section-kicker">
-          Founder
-        </div>
-
-        <h2>
-          Research leadership.
-        </h2>
-
-        <div class="founder-grid">
-
-          <div class="founder-photo">
-
-            <img
-              src="william-atencio-founder.png"
-              alt="Dr. William J. Atencio González — Founder and Research Director"
-            >
-
+    <section id="founder" aria-labelledby="founder-heading">
+      <img class="founder-observatory" src="founder-observatory.webp" alt="Dr. William J. Atencio González in a futuristic observatory" width="1536" height="864" loading="lazy" decoding="async">
+      <div class="wrap founder-console">
+        <div class="founder-panel founder-identity">
+          <div class="section-kicker">Founder</div>
+          <h2 id="founder-heading">Research leadership.</h2>
+          <h3>Dr. William J. Atencio González</h3>
+          <div class="founder-title">Founder &amp; Research Director</div>
+          <p>Dr. William J. Atencio González is the founder of A-10 C.O. Enterprises LLC and Founder &amp; Research Director of A-10 C.O. Research Labs™.</p>
+          <div class="founder-links">
+            <a class="btn primary" id="bioOpen" href="founder-biography.html">Read Full Biography</a>
+            <a class="orcid" href="https://orcid.org/0009-0006-4161-9725" target="_blank" rel="noopener noreferrer"><span class="orcid-dot" aria-hidden="true"></span> ORCID: 0009-0006-4161-9725</a>
+            <a href="https://www.linkedin.com/in/dr-william-j-atencio-gonzalez-phd-a89525ba" target="_blank" rel="noopener noreferrer">LinkedIn — Dr. William J. Atencio González</a>
           </div>
-
-          <div class="founder-copy">
-
-            <h3>
-              Dr. William J. Atencio González
-            </h3>
-
-            <div class="founder-title">
-              Founder & Research Director
-            </div>
-
-            <p>
-              Dr. William J. Atencio González is the founder of
-              A-10 C.O. Enterprises LLC and Founder & Research
-              Director of A-10 C.O. Research Labs™.
-            </p>
-
-            <p>
-              His work explores the intersection of artificial
-              intelligence, contextual systems, human–technology
-              interaction, intelligent architecture, digital
-              continuity and speculative technological futures.
-            </p>
-
-            <p>
-              He leads the conceptual and technical development of
-              AtencIA™ and the broader research agenda of
-              A-10 C.O. Research Labs™.
-            </p>
-
-            <p style="margin:24px 0 8px"><a class="btn primary" id="bioOpen" href="founder-biography.html" style="text-decoration:none">Read Full Biography</a></p>
-
-            <a
-              class="orcid"
-              href="https://orcid.org/0009-0006-4161-9725"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-
-              <span class="orcid-dot"></span>
-              ORCID: 0009-0006-4161-9725
-
-            </a>
-            <p style="margin-top:18px"><a href="https://www.linkedin.com/in/dr-william-j-atencio-gonzalez-phd-a89525ba" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline;text-underline-offset:4px">LinkedIn — Dr. William J. Atencio González</a></p>
-
-          </div>
-
         </div>
-
+        <div class="founder-panel founder-research">
+          <h3>Research focus</h3>
+          <p>His work explores the intersection of artificial intelligence, contextual systems, human–technology interaction, intelligent architecture, digital continuity and speculative technological futures.</p>
+          <p>He leads the conceptual and technical development of AtencIA™ and the broader research agenda of A-10 C.O. Research Labs™.</p>
+        </div>
       </div>
-
     </section>
 
     <!-- CONTACT -->
@@ -2675,11 +2623,48 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #publications .research-library-item{padding:clamp(9px,1.5dvh,13px);border-radius:14px}
 #publications .research-library-item span{font-size:10px;line-height:1.2}
 #publications .research-library-item h3{margin:5px 0}
-#founder .founder-grid{margin-top:12px;gap:24px;align-items:center}
-#founder .founder-photo img{width:100%;height:auto;max-height:48dvh;object-fit:contain}
-#founder .founder-copy h3{font-size:clamp(19px,3vh,28px);line-height:1.15;margin:0 0 6px}
-#founder .founder-copy p{font-size:clamp(12px,1.9vh,15px);line-height:1.35;margin:7px 0!important}
-#founder .founder-title{margin-bottom:8px}
+#founder { position:relative; isolation:isolate; overflow:hidden; background:#061322; padding:40px 0 76px; }
+#founder .founder-observatory { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:-2; }
+#founder::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#020b19be,transparent 37% 63%,#020b19be); pointer-events:none; }
+#founder .founder-console { display:grid; grid-template-columns:minmax(0,1fr) 34% minmax(0,1fr); align-items:center; }
+#founder .founder-panel {
+  position:relative; min-width:0; padding:clamp(14px,1.7vw,25px); border:1px solid #63cfff85;
+  background:linear-gradient(145deg,#061424f5,#09213deb); box-shadow:inset 0 0 28px #258dff16,0 0 28px #030d20bd;
+}
+#founder .founder-panel::before {
+  content:""; position:absolute; top:0; bottom:0; width:16px; border-block:2px solid #8fe4ff;
+  pointer-events:none;
+}
+#founder .founder-identity::before { left:0; }
+#founder .founder-research::before { right:0; }
+#founder .founder-panel::after {
+  content:""; position:absolute; top:50%; height:2px; width:clamp(16px,4vw,68px);
+  background:#7ae3ff; box-shadow:0 0 10px #26baff; pointer-events:none;
+}
+#founder .founder-identity::after { left:100%; transform-origin:right; }
+#founder .founder-research::after { right:100%; transform-origin:left; }
+#founder .founder-research { grid-column:3; }
+#founder .founder-panel h3 { font-size:clamp(15px,2.1vh,20px); line-height:1.2; margin:0 0 8px; }
+#founder .founder-panel p { color:#d5e5f5; font-size:clamp(13px,1.8vh,15px); line-height:1.45; margin:8px 0 0; }
+#founder .founder-links { display:grid; justify-items:start; gap:9px; margin-top:16px; font-size:.8rem; }
+#founder .founder-links > a:last-child { color:var(--cyan); text-decoration:underline; text-underline-offset:3px; }
+#founder .founder-links .btn, #founder .founder-links .orcid { max-width:100%; white-space:normal; }
+@media (prefers-reduced-motion:no-preference) {
+  #founder.is-deploying .founder-panel { animation:founder-panel-in 360ms ease-out both; }
+  #founder.is-deploying .founder-panel::after { animation:founder-trace-in 500ms cubic-bezier(.2,.75,.3,1) both; }
+  #founder.is-deploying .founder-identity { animation-delay:300ms; }
+  #founder.is-deploying .founder-research { animation-delay:590ms; }
+}
+@keyframes founder-trace-in { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes founder-panel-in { from { opacity:.12; } to { opacity:1; } }
+@media (max-width:900px), (max-aspect-ratio:6/5) {
+  #founder { display:block; padding:0 0 80px; }
+  #founder::before { display:none; }
+  #founder .founder-observatory { position:relative; display:block; height:clamp(210px,61vw,420px); }
+  #founder .founder-console { grid-template-columns:1fr; gap:14px; margin-top:-10px; }
+  #founder .founder-research { grid-column:auto; }
+  #founder .founder-panel::after { width:20px; top:-1px; left:16px; right:auto; }
+}
 #contact .intro{font-size:13px;line-height:1.35;margin:0}
 #contact .contact-box{margin-top:12px;gap:12px}
 #contact .contact-card{padding:12px}
@@ -2689,5 +2674,62 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #contact .contact-card textarea{height:60px;min-height:60px}
 }
 </style>
+<script>
+(() => {
+  const founder = document.getElementById('founder');
+  const toggle = document.getElementById('ambientToggle');
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  let context;
+  let visible = false;
+  let tones = [];
+
+  function armAudio() {
+    if (!Audio) return;
+    context ||= new Audio();
+    if (context.state !== 'running') context.resume().catch(() => {});
+  }
+
+  function stopTones() {
+    tones.forEach(clearTimeout);
+    tones = [];
+  }
+
+  function playPulse(frequency) {
+    if (!visible || document.hidden || context?.state !== 'running' ||
+        toggle.getAttribute('aria-pressed') !== 'true') return;
+    const now = context.currentTime;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(frequency, now);
+    oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.24, now + .08);
+    gain.gain.setValueAtTime(.001, now);
+    gain.gain.exponentialRampToValueAtTime(.075, now + .018);
+    gain.gain.exponentialRampToValueAtTime(.001, now + .16);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.start(now);
+    oscillator.stop(now + .17);
+  }
+
+  function playSequence() {
+    stopTones();
+    tones = [setTimeout(() => playPulse(510), 300), setTimeout(() => playPulse(760), 590)];
+  }
+
+  toggle.addEventListener('click', () => {
+    armAudio();
+    if (visible) playSequence();
+  });
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting === visible) return;
+    visible = entry.isIntersecting;
+    founder.classList.toggle('is-deploying', visible);
+    if (visible && toggle.getAttribute('aria-pressed') === 'true') playSequence();
+    else stopTones();
+  }, { rootMargin: '-28% 0px -28% 0px' }).observe(founder);
+})();
+</script>
 </body>
 </html>
