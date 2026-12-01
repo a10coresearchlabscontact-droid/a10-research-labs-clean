@@ -1516,11 +1516,14 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
     <section id="publications" aria-labelledby="pub-title">
       <style>
         #publications .research-library-grid .research-library-item { background: rgba(6,17,30,.82); }
-        #publications .research-library-intro { max-width: 850px; margin: 14px 0 24px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+        #publications .research-library-intro { width: 100%; margin: 14px 0 24px; color: var(--muted); font-size: .95rem; line-height: 1.55; }
         #publications .research-library-intro p + p { margin-top: 10px; }
-        #publications .publication-meta { margin-top: 12px; }
-        #publications .publication-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        #publications .publication-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--cyan); border-radius: 8px; color: var(--cyan); font-size: .84rem; font-weight: 650; }
+        #publications .publication-meta { margin-top: 8px; }
+        #publications .publication-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        #publications .publication-actions a { display: inline-flex; align-items: center; min-height: 30px; padding: 0 8px; border: 1px solid var(--cyan); border-radius: 6px; color: var(--cyan); font-size: .75rem; font-weight: 650; }
+        @media (pointer: coarse) {
+          #publications .publication-actions a { min-height: 40px; }
+        }
         #publications .publication-actions a:hover { background: rgba(82,216,255,.12); }
         #publications a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
         #publications .research-library-window { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
@@ -1530,7 +1533,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
           padding: 4px 10px 4px 4px; border: 1px solid rgba(112,199,240,.35); border-radius: 12px;
         }
         #publications .research-library-scroll:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-        #publications .academic-access { flex: none; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(112,199,240,.35); color: var(--muted); font-size: .75rem; line-height: 1.4; }
+        #publications .academic-access { flex: none; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(112,199,240,.35); color: var(--muted); font-size: .7rem; line-height: 1.35; text-align: center; }
         #publications .academic-access h3 { font-size: inherit; color: inherit; margin: 0 0 2px; }
         #publications .academic-access p { display: inline; margin: 0; }
         #publications .academic-access a { color: var(--cyan); text-decoration: underline; }
@@ -2661,12 +2664,13 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #publications,#founder,#contact{box-sizing:border-box;min-height:100dvh;display:flex;align-items:center;padding:18px 0 48px;scroll-margin:0}
 #publications .section-kicker,#founder .section-kicker,#contact .section-kicker{font-size:11px;margin:0 0 6px}
 #publications h2,#founder h2,#contact h2{font-size:clamp(25px,4.5vh,40px);line-height:1.1;margin:0 0 8px}
-#publications{align-items:stretch;padding-top:clamp(24px,5dvh,48px)}
-#publications > .wrap{display:flex;flex-direction:column;min-height:calc(100dvh - clamp(24px,5dvh,48px) - 48px)}
+#publications{--library-top-space:clamp(24px,5dvh,48px);--library-controls-space:60px;align-items:stretch;padding:var(--library-top-space) 0 var(--library-controls-space)}
+#publications > .wrap{display:flex;flex-direction:column;min-height:calc(100dvh - var(--library-top-space) - var(--library-controls-space))}
+@media(pointer:coarse) and (max-width:700px){#publications{--library-controls-space:76px}}
 #publications .research-library-intro{font-size:clamp(.8125rem,1.9dvh,.95rem);line-height:1.45;margin:8px 0 14px}
 @media(max-width:700px){#publications .research-library-scroll .research-library-grid{grid-template-columns:minmax(0,1fr)}}
 #publications .research-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.5vh,14px)}
-#publications .research-library-item{padding:clamp(10px,2vh,17px);border-radius:14px}
+#publications .research-library-item{padding:clamp(9px,1.5dvh,13px);border-radius:14px}
 #publications .research-library-item span{font-size:10px;line-height:1.2}
 #publications .research-library-item h3{font-size:clamp(14px,2.4vh,19px);line-height:1.2;margin:5px 0}
 #publications .research-library-item p{font-size:clamp(12px,1.9vh,15px);line-height:1.3}
