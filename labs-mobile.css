@@ -1,0 +1,92 @@
+/* Mobile art direction shared by the English and Spanish homepages. */
+@media (max-width: 950px) {
+  #home, #atencia, #founder {
+    --mobile-gutter: clamp(18px, 5vw, 38px);
+    --art-height: clamp(340px, 105vw, 540px);
+    position: relative;
+    isolation: isolate;
+    background-color: #041637;
+  }
+
+  #home {
+    display: block;
+    min-height: 0;
+    padding: calc(var(--art-height) * .70) 0 clamp(48px, 10vw, 76px);
+    background-image:
+      linear-gradient(to bottom, transparent 46%, #041637d9 79%, #041637 100%),
+      url('a10-hero-wallpaper.png');
+    background-size: 100% var(--art-height), auto var(--art-height);
+    background-position: center top, 91% top;
+  }
+  #home .hero-grid,
+  #atencia .atencia-grid,
+  #founder .founder-console {
+    width: min(680px, calc(100% - var(--mobile-gutter) * 2));
+    margin-inline: auto;
+  }
+  #home .hero-grid > div:first-child { max-width: none; transform: none; }
+  #home h1 { font-size: clamp(32px, 8vw, 56px); line-height: 1.08; text-wrap: balance; }
+  #home .hero-copy { max-width: 58ch; }
+  #home .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #home .hero-actions .btn {
+    width: 100%; min-height: 44px; font-size: 13px; line-height: 1.2;
+    text-align: center; white-space: normal;
+  }
+  #home .hero-actions .btn:last-child { grid-column: 1 / -1; }
+
+  #atencia {
+    --art-height: clamp(320px, 94vw, 530px);
+    display: block;
+    min-height: 0;
+    padding: calc(var(--art-height) * .79) 0 56px;
+  }
+  #atencia::before {
+    height: var(--art-height) !important;
+    aspect-ratio: auto;
+    background: url('atencia-wallpaper.png?v=b2aa063') left top / max(222%, calc(var(--art-height) * 2.49)) auto no-repeat !important;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent 100%) !important;
+    mask-image: linear-gradient(#000 60%, transparent 100%) !important;
+  }
+  #atencia .atencia-visual { display: none; }
+  #atencia .atencia-copy { background: transparent; padding: 0; }
+  #atencia .atencia-copy p { font-size: 16px; line-height: 1.6; }
+  #atencia .architecture { overflow-wrap: anywhere; }
+  #atenciaExplore { min-height: 44px; }
+
+  #founder {
+    --art-height: clamp(360px, 111vw, 590px);
+    display: block;
+    min-height: 0;
+    padding: calc(var(--art-height) * .72) 0 62px;
+  }
+  #founder .founder-observatory {
+    position: absolute; inset: 0 0 auto; height: var(--art-height);
+    aspect-ratio: auto; object-fit: cover; object-position: 50% 15%;
+  }
+  #founder::before {
+    display: block; height: var(--art-height);
+    background: linear-gradient(transparent 48%, #041637 100%);
+  }
+  #founder .founder-console { gap: 14px; margin-block-start: 0; }
+  #founder .founder-panel { background: linear-gradient(145deg, #061424e6, #09213dcc); }
+
+  #pillars::before, #publications::before {
+    height: clamp(360px, 118vw, 620px);
+    background-position: 58% top;
+    -webkit-mask-image: linear-gradient(#0009, #0006 58%, transparent);
+    mask-image: linear-gradient(#0009, #0006 58%, transparent);
+  }
+
+  #novaverse .novaverse-banner { width: 100% !important; }
+  #novaverseZoomTrigger > span, #buyEdition {
+    bottom: 8px !important; width: auto !important; min-width: 0 !important; max-width: calc(50% - 12px);
+    min-height: 44px; height: auto !important; padding: 6px 9px !important;
+    white-space: normal !important; line-height: 1.15 !important; text-align: center;
+  }
+  #novaverseZoomTrigger > span { left: 8px !important; }
+  #buyEdition { right: 8px !important; }
+  #sectionNavDock { left: max(12px, env(safe-area-inset-left)); }
+  .sound-dock { right: max(12px, env(safe-area-inset-right)); }
+  #sectionNavDock, .sound-dock { bottom: max(12px, env(safe-area-inset-bottom)); }
+  #sectionNavDock button, #ambientToggle { min-height: 44px !important; }
+}
