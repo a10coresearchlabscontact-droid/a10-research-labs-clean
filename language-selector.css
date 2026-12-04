@@ -67,56 +67,36 @@
   padding: 6px 8px;
 }
 
-.header-identity {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-}
-
-header .nav {
-  min-height: 94px;
-  padding-block: 8px;
-}
-
-.header-social {
+.contact-social {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
+  gap: 4px;
+  margin-top: 12px;
 }
 
-.header-social .social-icon {
+.contact-social .social-icon {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   width: 36px;
   min-height: 36px;
   border-radius: 6px;
   color: var(--cyan);
 }
 
-.header-social .social-icon svg {
+.contact-social .social-icon svg {
   width: 18px;
   height: 18px;
   fill: currentColor;
 }
 
-.header-social a.social-icon:hover,
-.header-social a.social-icon:focus-visible {
+.contact-social a.social-icon:hover,
+.contact-social a.social-icon:focus-visible {
   color: #fff;
   background: #14385c;
 }
 
-.header-social span.social-icon {
+.contact-social span.social-icon {
   color: #b8cce1;
-}
-
-@media (max-width: 700px) {
-  header .header-identity > .brand {
-    max-width: 100%;
-  }
-
-  header .header-identity .brand .brand-division {
-    white-space: normal;
-  }
 }
