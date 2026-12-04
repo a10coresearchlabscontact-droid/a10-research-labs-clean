@@ -42,3 +42,65 @@
 @media (max-width: 380px) {
   header .language-menu summary { padding-inline: 7px; }
 }
+
+.language-options {
+  max-height: min(55vh, 25rem);
+  overflow-y: auto;
+}
+
+.language-status {
+  margin: 4px 8px 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(77, 210, 255, .25);
+  color: #b8cce1;
+  font-size: .75rem;
+}
+
+.language-planned {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #b8cce1;
+}
+
+.language-planned li {
+  padding: 6px 8px;
+}
+
+.header-identity {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+header .nav {
+  min-height: 94px;
+  padding-block: 8px;
+}
+
+.header-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.header-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--cyan);
+  font-size: .75rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 700px) {
+  header .header-identity > .brand {
+    max-width: 100%;
+  }
+
+  header .header-identity .brand .brand-division {
+    white-space: normal;
+  }
+}
