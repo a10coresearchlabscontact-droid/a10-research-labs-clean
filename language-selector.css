@@ -71,23 +71,27 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  margin-top: 12px;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .contact-social .social-icon {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
-  width: 36px;
-  min-height: 36px;
-  border-radius: 6px;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(110, 197, 250, .72);
+  border-radius: 10px;
+  background: #0d2540;
   color: var(--cyan);
 }
 
 .contact-social .social-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 23px;
+  height: 23px;
   fill: currentColor;
 }
 
