@@ -1618,7 +1618,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
     </section>
 
     <section id="founder" aria-labelledby="founder-heading">
-      <img class="founder-observatory" src="founder-observatory-will.webp" alt="Dr. William J. Atencio González en un observatorio futurista" width="1672" height="941" loading="lazy" decoding="async">
+      <img class="founder-observatory" src="founder-wallpaper-dec04.jpg" alt="Dr. William J. Atencio González en un observatorio futurista" width="1672" height="941" loading="lazy" decoding="async">
       <div class="wrap founder-console">
         <div class="founder-panel founder-identity">
           <div class="section-kicker">Fundador</div>
@@ -2651,6 +2651,10 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #founder .founder-identity::after { left:100%; transform-origin:right; }
 #founder .founder-research::after { right:100%; transform-origin:left; }
 #founder .founder-research { grid-column:3; }
+@media (min-width:951px) and (min-aspect-ratio:1201/1000) {
+  #founder .founder-console { min-height:calc(100svh - 116px); }
+  #founder .founder-research { align-self:end; }
+}
 #founder .founder-panel h3 { font-size:clamp(15px,2.1vh,20px); line-height:1.2; margin:0 0 8px; }
 #founder .founder-panel p { color:#d5e5f5; font-size:clamp(13px,1.8vh,15px); line-height:1.45; margin:8px 0 0; }
 #founder .founder-links { display:grid; justify-items:start; gap:9px; margin-top:16px; font-size:.8rem; }
@@ -2803,7 +2807,7 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
   #publications .research-library-item h3 { font-size:13px; }
 }
 </style>
-<link rel="stylesheet" href="labs-mobile.css?v=1">
+<link rel="stylesheet" href="labs-mobile.css?v=2">
 </body>
 </html>
 
