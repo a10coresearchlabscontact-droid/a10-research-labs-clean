@@ -72,3 +72,46 @@
   color: var(--muted);
   font-size: .9rem;
 }
+
+/* Match the Research Library desktop frame and reserve the floating controls. */
+@media (min-width: 951px) {
+  #press {
+    box-sizing: border-box;
+    min-height: 100dvh;
+    padding: clamp(18px, 4dvh, 38px) 0 60px;
+    scroll-margin: 0;
+  }
+  #press h2 {
+    font-size: clamp(25px, 4.5vh, 40px);
+    line-height: 1.1;
+    margin: 0 0 8px;
+  }
+  #press .press-releases {
+    width: 100%;
+    max-width: 68rem;
+  }
+  #press .press-release {
+    padding: clamp(12px, 2dvh, 20px);
+    font-size: clamp(12px, 1.9vh, 14px);
+    line-height: 1.35;
+    scroll-margin-top: 64px;
+  }
+  #press .press-release h3 {
+    font-size: clamp(13px, 2.2vh, 17px);
+    line-height: 1.2;
+    margin: 5px 0 8px;
+  }
+  #press .press-release p { font-size: inherit; line-height: inherit; margin: 0; }
+  #press .press-release p + p { margin-top: 8px; }
+  #press .press-release time { font-size: inherit; }
+  #press .press-release-language { min-height: 24px; }
+  #press .press-quote { margin: 10px 0; padding-inline-start: 12px; }
+  #press .press-quote figcaption { margin-top: 6px; font-size: inherit; }
+}
+@media (min-width: 951px) and (pointer: coarse) {
+  #press .press-release-language { min-height: 44px; }
+}
+@media (min-width: 951px) {
+  html[lang="es"] #press .press-release { font-size: clamp(11px, 1.7vh, 13px); line-height: 1.4; }
+  html[lang="es"] #press .press-release h3 { font-size: clamp(12px, 1.95vh, 15px); line-height: 1.25; }
+}
