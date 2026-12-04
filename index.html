@@ -953,6 +953,10 @@ input,textarea{font-size:16px;min-width:0}
 .skip-intro{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));background:#06101c;color:#fff;border:1px solid #49657b;border-radius:999px;padding:12px 20px;cursor:pointer}
 .menu-toggle{display:none}
 nav a{padding:10px 0}
+@media (min-width: 951px) {
+  #siteNav { flex-wrap: nowrap; column-gap: clamp(8px, calc(5vw - 40px), 24px); }
+  #siteNav a { text-align: center; line-height: 1.2; }
+}
 #bioDialog>div{gap:8px;flex-wrap:wrap}
 @media(max-width:950px){
 .hero-grid,.about-grid,.atencia-grid,.founder-grid,.contact-box,.novaverse-copy{grid-template-columns:minmax(0,1fr)}
@@ -1077,11 +1081,11 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
 <nav id="siteNav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#pillars">Pillars</a>
-        <a href="#focus">Focus Areas</a>
+        <a href="#focus">Focus<br>Areas</a>
         <a href="#atencia">AtencIA</a>
         <a href="#novaverse">NovaVerse</a>
         <a href="#publications">Publications</a>
-        <a href="#press">Press Releases</a>
+        <a href="#press">Press<br>Releases</a>
         <a href="#founder">Founder</a>
         <a href="#contact">Contact</a>
       </nav>
