@@ -24,9 +24,8 @@ For research inquiries, additional manuscript access, collaboration, licensing o
 ## Press releases
 
 Add each approved release to the `press-releases` container in both
-`index.html` and `es.html`, newest first. Remove the empty-state paragraph
-when adding the first release. Use the same article ID in both languages
-for shareable links.
+`index.html` and `es.html`, newest first. Use the same article ID in both languages for shareable
+links, and link to the corresponding translation using that ID.
 
 ```html
 <article class="press-release" id="release-descriptive-slug">

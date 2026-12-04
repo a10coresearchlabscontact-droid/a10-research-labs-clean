@@ -46,3 +46,29 @@
     scroll-margin-top: 0;
   }
 }
+
+.press-release-language {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.press-release-language:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.press-quote {
+  margin: 1.25rem 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--cyan);
+}
+
+.press-quote figcaption {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .9rem;
+}

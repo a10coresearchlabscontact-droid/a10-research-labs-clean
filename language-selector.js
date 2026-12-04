@@ -3,6 +3,7 @@
   const preference = 'a10-site-language';
   const resume = 'a10-language-resume';
   const intro = document.getElementById('introScreen');
+  const destination = document.getElementById(location.hash.slice(1));
   const menus = [...document.querySelectorAll('.language-menu')];
 
   try {
@@ -18,6 +19,11 @@
     }
   } catch {
     // Direct language links remain available when storage is disabled.
+  }
+
+  if (destination?.matches('#press, .press-release')) {
+    if (getComputedStyle(intro).display !== 'none') document.getElementById('skipIntro').click();
+    requestAnimationFrame(() => destination.scrollIntoView({ behavior: 'instant' }));
   }
 
   for (const menu of menus) {
@@ -42,7 +48,10 @@
         const threshold = innerHeight * .4;
         const visible = [...document.querySelectorAll('main section[id]')].reverse()
           .find(section => section.getBoundingClientRect().top <= threshold);
-        if (visible) anchor = '#' + visible.id;
+        const article = document.getElementById(anchor.slice(1));
+        if (visible && !(visible.id === 'press' && article?.matches('.press-release'))) {
+          anchor = '#' + visible.id;
+        }
       }
       const url = new URL(choice.href);
       url.hash = anchor;
