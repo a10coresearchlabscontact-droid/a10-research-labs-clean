@@ -995,6 +995,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
   <link rel="alternate" hreflang="en" href="https://a10coresearchlabs.com/">
   <link rel="alternate" hreflang="es" href="https://a10coresearchlabs.com/es.html">
   <link rel="stylesheet" href="/language-selector.css">
+  <link rel="stylesheet" href="press-releases.css">
   <script src="/language-selector.js" defer></script>
 </head>
 
@@ -1080,6 +1081,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
         <a href="#atencia">AtencIA</a>
         <a href="#novaverse">NovaVerse</a>
         <a href="#publications">Publications</a>
+        <a href="#press">Press Releases</a>
         <a href="#founder">Founder</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -1642,6 +1644,15 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
       </div>
     </section>
     <!-- FOUNDER -->
+
+    <section id="press" aria-labelledby="press-title">
+      <div class="wrap">
+        <h2 id="press-title">Press Releases</h2>
+        <div class="press-releases">
+          <p class="intro">No press releases have been published yet.</p>
+        </div>
+      </div>
+    </section>
 
     <section id="founder" aria-labelledby="founder-heading">
       <img class="founder-observatory" src="founder-observatory-will.webp" alt="Dr. William J. Atencio González in a futuristic observatory" width="1672" height="941" loading="lazy" decoding="async">
@@ -2563,7 +2574,7 @@ header{position:relative}
 @media(max-width:380px){#sectionNavDock{gap:5px}#sectionNavDock button{min-width:0;padding-inline:10px}}
 </style>
 <script id="floating-section-navigation-script">
-(()=>{const ids=['home','about','pillars','focus','atencia','novaverse','publications','founder','contact'];const sections=ids.map(id=>document.getElementById(id)).filter(Boolean);const next=document.getElementById('sectionNext');const home=document.getElementById('sectionHome');const behavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';let target=null;let timer;function current(){const y=innerHeight*.45;let i=0;sections.forEach((s,j)=>{if(s.getBoundingClientRect().top<=y)i=j});if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)i=sections.length-1;return i;}function sync(){next.disabled=(target===null?current():target)>=sections.length-1;}function go(i){target=i;clearTimeout(timer);const s=sections[i];history.pushState(null,'','#'+s.id);if(i===0)window.scrollTo({top:0,behavior:behavior()});else{const r=s.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-Math.max(0,(innerHeight-r.height)/2)),behavior:behavior()});}sync();timer=setTimeout(()=>{target=null;sync()},1000);}home.addEventListener('click',()=>go(0));next.addEventListener('click',()=>{const i=target===null?current():target;if(i<sections.length-1)go(i+1)});window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);window.addEventListener('hashchange',()=>{target=null;sync()});sync();})();
+(()=>{const ids=['home','about','pillars','focus','atencia','novaverse','publications','press','founder','contact'];const sections=ids.map(id=>document.getElementById(id)).filter(Boolean);const next=document.getElementById('sectionNext');const home=document.getElementById('sectionHome');const behavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';let target=null;let timer;function current(){const y=innerHeight*.45;let i=0;sections.forEach((s,j)=>{if(s.getBoundingClientRect().top<=y)i=j});if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)i=sections.length-1;return i;}function sync(){next.disabled=(target===null?current():target)>=sections.length-1;}function go(i){target=i;clearTimeout(timer);const s=sections[i];history.pushState(null,'','#'+s.id);if(i===0)window.scrollTo({top:0,behavior:behavior()});else{const r=s.getBoundingClientRect();window.scrollTo({top:Math.max(0,scrollY+r.top-Math.max(0,(innerHeight-r.height)/2)),behavior:behavior()});}sync();timer=setTimeout(()=>{target=null;sync()},1000);}home.addEventListener('click',()=>go(0));next.addEventListener('click',()=>{const i=target===null?current():target;if(i<sections.length-1)go(i+1)});window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);window.addEventListener('hashchange',()=>{target=null;sync()});sync();})();
 </script>
 <style id="intro-video-feather">
 #introVideo{

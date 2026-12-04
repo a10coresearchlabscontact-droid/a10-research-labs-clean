@@ -20,3 +20,18 @@ These institutional editions are available for reading and download. The manuscr
 For research inquiries, additional manuscript access, collaboration, licensing or permissions, [contact the Research Office](mailto:a10c.o.researchlabs.contact@gmail.com).
 
 © 2026 Dr. William J. Atencio González — A-10 C.O. Research Labs™ | Science and Technology Division of A-10 C.O. Enterprises LLC. All rights reserved.
+
+## Press releases
+
+Add each approved release to the `press-releases` container in both
+`index.html` and `es.html`, newest first. Remove the empty-state paragraph
+when adding the first release. Use the same article ID in both languages
+for shareable links.
+
+```html
+<article class="press-release" id="release-descriptive-slug">
+  <time datetime="YYYY-MM-DD">Localized publication date</time>
+  <h3>Localized headline</h3>
+  <p>Localized release text.</p>
+</article>
+```

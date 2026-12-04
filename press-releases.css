@@ -1,0 +1,48 @@
+#press {
+  display: grid;
+  align-items: center;
+  min-height: min(65vh, 38rem);
+  padding: clamp(52px, 8vw, 110px) 0;
+  background: linear-gradient(155deg, #071b33, #030b19 75%);
+  scroll-margin-top: var(--home-header-height, 78px);
+}
+
+.press-releases {
+  display: grid;
+  max-width: 48rem;
+  gap: 1rem;
+}
+
+.press-release {
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  scroll-margin-top: var(--home-header-height, 78px);
+}
+
+.press-release time {
+  color: var(--cyan);
+  font-size: .875rem;
+}
+
+.press-release h3 {
+  margin: .4rem 0 .65rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.press-release p {
+  color: var(--muted);
+}
+
+.press-release p + p {
+  margin-top: .75rem;
+}
+
+@media (max-width: 950px) {
+  #press,
+  .press-release {
+    scroll-margin-top: 0;
+  }
+}
