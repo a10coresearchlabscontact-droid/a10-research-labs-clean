@@ -85,14 +85,30 @@ header .nav {
   gap: 4px 12px;
 }
 
-.header-social a {
+.header-social .social-icon {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  justify-content: center;
+  width: 36px;
+  min-height: 36px;
+  border-radius: 6px;
   color: var(--cyan);
-  font-size: .75rem;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+}
+
+.header-social .social-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.header-social a.social-icon:hover,
+.header-social a.social-icon:focus-visible {
+  color: #fff;
+  background: #14385c;
+}
+
+.header-social span.social-icon {
+  color: #b8cce1;
 }
 
 @media (max-width: 700px) {
