@@ -2723,11 +2723,10 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #founder .founder-research::after { right:100%; transform-origin:left; }
 #founder .founder-research { grid-column:3; }
 @media (min-width:951px) and (min-aspect-ratio:1201/1000) {
-  #founder .founder-console { min-height:calc(100svh - 116px); width:min(1800px,calc(100% - 48px)); grid-template-columns:minmax(0,1fr) 42% minmax(0,1fr); }
+  #founder .founder-console { min-height:calc(100svh - 116px); width:min(1800px,calc(100% - 48px)); grid-template-columns:minmax(0,1fr) 42% minmax(0,1fr); align-content:center; align-items:stretch; }
   #founder .founder-panel { width:100%; max-width:440px; }
   #founder .founder-identity { justify-self:start; }
   #founder .founder-research { justify-self:end; }
-  #founder .founder-research { align-self:end; }
 }
 #founder .founder-panel h3 { font-size:clamp(15px,2.1vh,20px); line-height:1.2; margin:0 0 8px; }
 #founder .founder-panel p { color:#d5e5f5; font-size:clamp(13px,1.8vh,15px); line-height:1.45; margin:8px 0 0; }
