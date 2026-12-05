@@ -1687,7 +1687,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
     </section>
 
     <section id="founder" aria-labelledby="founder-heading">
-      <img class="founder-observatory" src="founder-wallpaper-dec05.jpg" alt="Dr. William J. Atencio González in a futuristic observatory" width="1672" height="941" loading="lazy" decoding="async">
+      <img class="founder-observatory" src="founder-wallpaper-center-dec05.png" alt="Dr. William J. Atencio González in a futuristic observatory" width="1672" height="941" loading="lazy" decoding="async">
       <div class="wrap founder-console">
         <div class="founder-panel founder-identity">
           <div class="section-kicker">Founder</div>
@@ -2723,7 +2723,10 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
 #founder .founder-research::after { right:100%; transform-origin:left; }
 #founder .founder-research { grid-column:3; }
 @media (min-width:951px) and (min-aspect-ratio:1201/1000) {
-  #founder .founder-console { min-height:calc(100svh - 116px); }
+  #founder .founder-console { min-height:calc(100svh - 116px); width:min(1800px,calc(100% - 48px)); grid-template-columns:minmax(0,1fr) 42% minmax(0,1fr); }
+  #founder .founder-panel { width:100%; max-width:440px; }
+  #founder .founder-identity { justify-self:start; }
+  #founder .founder-research { justify-self:end; }
   #founder .founder-research { align-self:end; }
 }
 #founder .founder-panel h3 { font-size:clamp(15px,2.1vh,20px); line-height:1.2; margin:0 0 8px; }
@@ -2850,7 +2853,7 @@ header .brand .brand-division{font-size:10px!important;line-height:1.2;letter-sp
   }, { rootMargin: '-16% 0px -16% 0px' }).observe(founder);
 })();
 </script>
-<link rel="stylesheet" href="labs-mobile.css?v=2">
+<link rel="stylesheet" href="labs-mobile.css?v=3">
 </body>
 </html>
 

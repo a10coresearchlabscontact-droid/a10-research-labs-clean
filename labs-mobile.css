@@ -61,7 +61,7 @@
   }
   #founder .founder-observatory {
     position: absolute; inset: 0 0 auto; height: var(--art-height);
-    aspect-ratio: auto; object-fit: cover; object-position: 82% 15%;
+    aspect-ratio: auto; object-fit: cover; object-position: 50% 15%;
   }
   #founder::before {
     display: block; height: var(--art-height);
