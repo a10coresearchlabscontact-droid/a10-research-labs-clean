@@ -1627,7 +1627,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
           <div class="founder-title">Fundador y director de investigación</div>
           <p>El Dr. William J. Atencio González es fundador de A-10 C.O. Enterprises LLC y fundador y director de investigación de A-10 C.O. Research Labs™.</p>
           <div class="founder-links">
-            <a class="btn primary" id="bioOpen" href="founder-biography-es.html">Leer la biografía completa</a>
+            <a class="btn primary" id="bioOpen" href="https://willatencio.com/es.html">Leer la biografía completa</a>
             <a class="orcid" href="https://orcid.org/0009-0006-4161-9725" target="_blank" rel="noopener noreferrer"><span class="orcid-dot" aria-hidden="true"></span> ORCID: 0009-0006-4161-9725</a>
             <a href="https://www.linkedin.com/in/dr-william-j-atencio-gonzalez-phd-a89525ba" target="_blank" rel="noopener noreferrer">LinkedIn — Dr. William J. Atencio González</a>
             <a href="https://www.willatencio.com/" target="_blank" rel="noopener noreferrer">www.willatencio.com</a>
@@ -2307,6 +2307,7 @@ button:hover, button:focus-visible, a[href]:hover, a[href]:focus-visible { filte
  bioAudio.addEventListener('click',()=>{toggle.click();sync();});
  ['playing','pause','volumechange','error'].forEach(e=>audio.addEventListener(e,sync));
  opener.addEventListener('click',e=>{
+  if (opener.origin !== location.origin) return;
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof dialog.showModal!=='function')return;
   e.preventDefault();
   if(!frame.getAttribute('src'))frame.src=opener.href;
